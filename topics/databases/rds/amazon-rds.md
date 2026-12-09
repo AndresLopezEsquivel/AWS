@@ -278,6 +278,95 @@ read replicas.
 | Serves reads | No | Yes, through one reader endpoint | Yes, each through its own endpoint; the application spreads the reads |
 | On failure of the primary | Automatic failover, same endpoint | Automatic failover, the writer endpoint follows | Manual promotion; the application switches to the replica's endpoint |
 
+## Security
+
+Securing a DB instance takes several layers, each answering a different
+question:
+
+| Question | Controlled by |
+|---|---|
+| Who can create, change or delete DB instances? | IAM policies |
+| Which computers can reach the DB instance? | The VPC and the DB instance's security group |
+| Who can log in to the database? | Database users and passwords, or IAM database authentication |
+| Can someone read the data while it travels? | SSL/TLS (encryption in transit) |
+| Can someone read the stored data? | Encryption at rest with AWS KMS |
+
+```mermaid
+flowchart LR
+  Internet["Internet"]
+  subgraph VPC["VPC"]
+    subgraph AppSG["Security group of the application"]
+      App["Application<br/>(EC2 instance)"]
+    end
+    subgraph DbSG["Security group of the DB instance:<br/>allows the database port<br/>from the application's security group"]
+      DB[("DB instance")]
+    end
+  end
+  KMS["KMS key"]
+  App -- "SSL/TLS connection;<br/>password or IAM token" --> DB
+  Internet -. "no public access,<br/>no matching rule" .-x DB
+  KMS -. "encrypts storage, logs,<br/>backups, snapshots" .-> DB
+```
+
+**Network access:**
+
+- **Private by default:** inside its VPC, the DB instance has a private IP
+  address that isn't reachable from the internet.
+- **Security group:** a firewall attached to the DB instance. It allows
+  no inbound connections by default; each rule opens a port to an IP
+  address range or to another security group. A common pattern is to
+  allow the database port only from the application's security group.
+- **Public access:** a setting, off unless you turn it on. When on, the
+  endpoint resolves to a public IP address from outside the VPC, and all
+  subnets in the DB subnet group must be public (routed to an internet
+  gateway). The security group still decides who can connect.
+
+**Logging in:**
+
+- **Master user:** the first database user, created with the DB instance.
+  RDS can generate its password and store it in **AWS Secrets Manager**,
+  a service that keeps secrets and changes (rotates) them; RDS rotates
+  this password every seven days by default.
+- **IAM database authentication** (MariaDB, MySQL and PostgreSQL): the
+  application logs in with an authentication token from IAM instead of a
+  password. A token is valid for 15 minutes and is used only to log in.
+  It suits applications that shouldn't store database passwords.
+
+**Encryption in transit:** an application can connect to any RDS engine
+over SSL/TLS, so the data is encrypted between the application and the DB
+instance. To confirm that it's talking to the real DB instance, the client
+trusts the RDS certificate authority, downloaded from AWS as a certificate
+bundle. Each engine has a setting that rejects connections without SSL/TLS
+(for PostgreSQL, the `rds.force_ssl` parameter).
+
+**Encryption at rest:** RDS encrypts the DB instance's storage with an
+**AWS KMS key** (a key stored and managed in AWS Key Management Service).
+
+- **What it covers:** the storage, logs, automated backups, snapshots and
+  read replicas. Applications need no changes, and the performance impact
+  is minimal.
+- **Which key:** the AWS managed key `aws/rds` by default, or a customer
+  managed key for full control over it. KMS keys belong to one AWS Region.
+- **Only at creation:** encryption is chosen when the DB instance is
+  created. It can't be turned on later, turned off, or switched to
+  another KMS key. An unencrypted snapshot can't be restored as an
+  encrypted DB instance either.
+- **Encrypting an existing DB instance:** encrypt a copy of a snapshot,
+  then restore from it:
+
+```mermaid
+flowchart LR
+  A[("Unencrypted<br/>DB instance")] -- "1. take a snapshot" --> S1["Unencrypted<br/>snapshot"]
+  S1 -- "2. copy it with encryption<br/>(choose a KMS key)" --> S2["Encrypted<br/>snapshot"]
+  S2 -- "3. restore it" --> B[("New encrypted<br/>DB instance")]
+```
+
+- **Read replicas:** a read replica has the same encryption status as its
+  source: an encrypted source can't have an unencrypted read replica, and
+  the other way around. In the same Region, an encrypted read replica
+  uses the source's KMS key; in another Region, it uses a KMS key from
+  that Region.
+
 ## Sources
 
 - [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html):
@@ -294,7 +383,7 @@ read replicas.
 - [Modifying an Amazon RDS DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.Modifying.html)
   and [Settings for DB instances](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ModifyInstance.Settings.html):
   downtime on a class change, apply immediately or in the maintenance
-  window, Multi-AZ to minimize downtime, storage can't be reduced.
+  window, storage can't be reduced.
 - [Amazon RDS DB instance storage](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html)
   and [Amazon RDS storage types](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html):
   gp3 baseline and independent performance, Provisioned IOPS, previous
@@ -346,3 +435,18 @@ read replicas.
   MySQL and PostgreSQL only.
 - [Quotas and constraints for Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Limits.html):
   15 read replicas per source.
+- [Security in Amazon RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.html):
+  the layers of access control.
+- [Controlling access with security groups](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.RDSSecurityGroups.html):
+  no network access by default, rules by address range or security group.
+- [Password management with Amazon RDS and AWS Secrets Manager](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html):
+  generated master user password, rotation every seven days by default.
+- [IAM database authentication for MariaDB, MySQL, and PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html):
+  authentication tokens, 15-minute lifetime, supported engines.
+- [Using SSL/TLS to encrypt a connection to a DB instance or cluster](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html)
+  and [Using SSL with a PostgreSQL DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html):
+  supported engines, certificate bundle, `rds.force_ssl`.
+- [Encrypting Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html)
+  and [AWS KMS key management](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.Keys.html):
+  what is encrypted, encryption only at creation, the snapshot copy
+  workaround, read replica rules, default and customer managed keys.
