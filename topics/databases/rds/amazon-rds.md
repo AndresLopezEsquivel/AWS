@@ -367,6 +367,51 @@ flowchart LR
   uses the source's KMS key; in another Region, it uses a KMS key from
   that Region.
 
+## RDS Proxy
+
+Each connection to a DB instance uses some of its memory and CPU.
+Applications that open many connections, or open and close them often
+(such as AWS Lambda functions), can overload a DB instance or hit its
+connection limit ("too many connections" errors). **RDS Proxy** sits
+between the application and the DB instance and shares a small number of
+database connections among many application connections.
+
+```mermaid
+flowchart LR
+  App["Many application connections<br/>(for example, from Lambda functions)"]
+  SM["Secrets Manager<br/>(database credentials)"]
+  subgraph VPC["VPC"]
+    P["RDS Proxy<br/>(connection pool)"]
+    DB[("Primary<br/>DB instance")]
+    SB[("Standby<br/>DB instance")]
+  end
+  App -- "connect to the<br/>proxy endpoint" --> P
+  SM -. "credentials" .-> P
+  P -- "fewer, reused<br/>connections" --> DB
+  P -. "after a failover, same<br/>application connections" .-> SB
+```
+
+- **Connection pooling:** the proxy keeps a pool of open database
+  connections and reuses them, by default after each transaction. The DB
+  instance needs less memory and CPU than with one connection per client.
+- **How applications use it:** they connect to the proxy's endpoint
+  instead of the DB instance's endpoint.
+- **Faster failover:** with a Multi-AZ deployment, the proxy keeps the
+  application connections open and sends them to the new primary itself,
+  without waiting for the DNS change. This shortens failover time by up
+  to 66% for Multi-AZ DB instances. Only connections in the middle of a
+  transaction or SQL statement are canceled.
+- **Security:** the proxy logs in to the database with credentials
+  stored in Secrets Manager, or with IAM database authentication.
+  Applications can be required to log in to the proxy with IAM, so they
+  don't store database passwords. Connections to the proxy can use TLS.
+- **Network:** the proxy must be in the same VPC as the database and is
+  never publicly accessible, even when the DB instance is.
+- **Managed by AWS:** the proxy runs across multiple Availability Zones
+  and scales automatically with the workload.
+- **Engines:** RDS for MariaDB, MySQL, PostgreSQL and SQL Server.
+- **Cost:** charged per hour for each vCPU of the database it serves.
+
 ## Sources
 
 - [What is Amazon Relational Database Service (Amazon RDS)?](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html):
@@ -450,3 +495,12 @@ flowchart LR
   and [AWS KMS key management](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.Keys.html):
   what is encrypted, encryption only at creation, the snapshot copy
   workaround, read replica rules, default and customer managed keys.
+- [Amazon RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html)
+  and [RDS Proxy concepts and terminology](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.howitworks.html):
+  connection pooling and reuse, failover behavior, authentication, same
+  VPC and no public access, multiple Availability Zones, automatic
+  scaling, engine limitations.
+- [Planning where to use RDS Proxy](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-planning.html):
+  use cases, failover time reduced by up to 66%.
+- [Amazon RDS Proxy pricing](https://aws.amazon.com/rds/proxy/pricing/):
+  price per vCPU per hour, supported engines.
