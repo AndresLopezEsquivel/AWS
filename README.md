@@ -4,6 +4,10 @@
 
 - [Auto Scaling groups](topics/compute/ec2-auto-scaling/auto-scaling-groups.md)
 
+## Databases
+
+- [Amazon RDS](topics/databases/rds/amazon-rds.md)
+
 ## Networking
 
 - [Load balancers – Overview](topics/networking/elb/elb-overview.md)
