@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="380" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Aurora DB cluster (one AWS Region)</text>
+
+  <!-- Availability Zones -->
+  <rect x="20" y="50" width="226" height="350" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-dasharray="6 4"/>
+  <rect x="267" y="50" width="226" height="350" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-dasharray="6 4"/>
+  <rect x="514" y="50" width="226" height="350" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-dasharray="6 4"/>
+  <text x="133" y="74" font-size="15" text-anchor="middle" fill="#555">Availability Zone A</text>
+  <text x="380" y="74" font-size="15" text-anchor="middle" fill="#555">Availability Zone B</text>
+  <text x="627" y="74" font-size="15" text-anchor="middle" fill="#555">Availability Zone C</text>
+
+  <!-- DB instances -->
+  <rect x="48" y="92" width="170" height="64" rx="6" fill="#ffe8cc" stroke="#d9822b" stroke-width="2"/>
+  <text x="133" y="119" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Writer instance</text>
+  <text x="133" y="140" font-size="14" text-anchor="middle" fill="#444">reads and writes</text>
+
+  <rect x="295" y="92" width="170" height="64" rx="6" fill="#dbeafe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="380" y="119" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Aurora Replica</text>
+  <text x="380" y="140" font-size="14" text-anchor="middle" fill="#444">reads only</text>
+
+  <rect x="542" y="92" width="170" height="64" rx="6" fill="#dbeafe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="627" y="119" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Aurora Replica</text>
+  <text x="627" y="140" font-size="14" text-anchor="middle" fill="#444">reads only</text>
+
+  <!-- Arrows to the volume -->
+  <line x1="133" y1="158" x2="133" y2="222" stroke="#333" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="380" y1="158" x2="380" y2="222" stroke="#333" stroke-width="2" marker-start="url(#arrow)" stroke-dasharray="5 3"/>
+  <line x1="627" y1="158" x2="627" y2="222" stroke="#333" stroke-width="2" marker-start="url(#arrow)" stroke-dasharray="5 3"/>
+
+  <!-- Cluster volume -->
+  <rect x="36" y="226" width="688" height="160" rx="10" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="2"/>
+  <text x="380" y="252" font-size="16" font-weight="bold" text-anchor="middle" fill="#1d5e33">Cluster volume: storage shared by all instances</text>
+
+  <g font-size="14" text-anchor="middle" fill="#222">
+    <rect x="52" y="272" width="76" height="44" rx="5" fill="#fff" stroke="#2f8a4c"/><text x="90" y="299">copy 1</text>
+    <rect x="138" y="272" width="76" height="44" rx="5" fill="#fff" stroke="#2f8a4c"/><text x="176" y="299">copy 2</text>
+    <rect x="299" y="272" width="76" height="44" rx="5" fill="#fff" stroke="#2f8a4c"/><text x="337" y="299">copy 3</text>
+    <rect x="385" y="272" width="76" height="44" rx="5" fill="#fff" stroke="#2f8a4c"/><text x="423" y="299">copy 4</text>
+    <rect x="546" y="272" width="76" height="44" rx="5" fill="#fff" stroke="#2f8a4c"/><text x="584" y="299">copy 5</text>
+    <rect x="632" y="272" width="76" height="44" rx="5" fill="#fff" stroke="#2f8a4c"/><text x="670" y="299">copy 6</text>
+  </g>
+  <text x="380" y="346" font-size="14" text-anchor="middle" fill="#333">6 copies of each piece of data, 2 in each Availability Zone</text>
+  <text x="380" y="368" font-size="14" text-anchor="middle" fill="#333">Grows automatically as data grows</text>
+</svg>
