@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="390" fill="#ffffff"/>
+
+  <!-- Left panel -->
+  <rect x="15" y="15" width="425" height="360" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="227" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">1. The writer fails</text>
+
+  <rect x="127" y="70" width="200" height="50" rx="8" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2"/>
+  <text x="227" y="101" font-size="16" font-weight="bold" text-anchor="middle" fill="#311B92">Cluster endpoint</text>
+  <line x1="170" y1="120" x2="95" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="35" y="200" width="120" height="70" rx="8" fill="#FFCDD2" stroke="#C62828" stroke-width="3" stroke-dasharray="8 4"/>
+  <text x="95" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Writer</text>
+  <text x="95" y="252" font-size="14" text-anchor="middle" fill="#C62828">failed</text>
+
+  <rect x="167" y="200" width="120" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="227" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica A</text>
+  <text x="227" y="252" font-size="14" text-anchor="middle" fill="#333">tier 1</text>
+
+  <rect x="299" y="200" width="120" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="359" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica B</text>
+  <text x="359" y="252" font-size="14" text-anchor="middle" fill="#333">tier 0</text>
+
+  <text x="227" y="318" font-size="14" text-anchor="middle" fill="#333">Requests to the writer fail</text>
+  <text x="227" y="340" font-size="14" text-anchor="middle" fill="#333">for a short time.</text>
+
+
+  <!-- Right panel -->
+  <rect x="460" y="15" width="425" height="360" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="672" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">2. Aurora promotes a replica</text>
+
+  <rect x="572" y="70" width="200" height="50" rx="8" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2"/>
+  <text x="672" y="101" font-size="16" font-weight="bold" text-anchor="middle" fill="#311B92">Cluster endpoint</text>
+  <line x1="730" y1="120" x2="800" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="480" y="200" width="120" height="70" rx="8" fill="#EEEEEE" stroke="#9E9E9E" stroke-width="2"/>
+  <text x="540" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#616161">Old writer</text>
+  <text x="540" y="252" font-size="14" text-anchor="middle" fill="#616161">failed</text>
+
+  <rect x="612" y="200" width="120" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="672" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica A</text>
+  <text x="672" y="252" font-size="14" text-anchor="middle" fill="#333">tier 1</text>
+
+  <rect x="744" y="200" width="120" height="70" rx="8" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+  <text x="804" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">New writer</text>
+  <text x="804" y="252" font-size="14" text-anchor="middle" fill="#333">was tier 0</text>
+
+  <text x="672" y="318" font-size="14" text-anchor="middle" fill="#333">The tier-0 replica becomes the writer,</text>
+  <text x="672" y="340" font-size="14" text-anchor="middle" fill="#333">and the cluster endpoint follows it.</text>
+</svg>

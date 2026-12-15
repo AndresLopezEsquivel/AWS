@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="430" viewBox="0 0 890 430" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="890" height="430" fill="#ffffff"/>
+
+  <!-- Endpoints (top) -->
+  <rect x="35" y="30" width="190" height="64" rx="8" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2"/>
+  <text x="130" y="57" font-size="16" font-weight="bold" text-anchor="middle" fill="#311B92">Cluster endpoint</text>
+  <text x="130" y="79" font-size="14" text-anchor="middle" fill="#333">reads and writes</text>
+
+  <rect x="245" y="30" width="190" height="64" rx="8" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2"/>
+  <text x="340" y="57" font-size="16" font-weight="bold" text-anchor="middle" fill="#311B92">Instance endpoint</text>
+  <text x="340" y="79" font-size="14" text-anchor="middle" fill="#333">one chosen instance</text>
+
+  <rect x="525" y="30" width="260" height="64" rx="8" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2"/>
+  <text x="655" y="57" font-size="16" font-weight="bold" text-anchor="middle" fill="#311B92">Reader endpoint</text>
+  <text x="655" y="79" font-size="14" text-anchor="middle" fill="#333">spreads connections over replicas</text>
+
+  <!-- Arrows from top endpoints -->
+  <line x1="130" y1="94" x2="130" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="340" y1="94" x2="340" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="590" y1="94" x2="390" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="655" y1="94" x2="565" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="720" y1="94" x2="760" y2="196" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Custom group -->
+  <path d="M448,186 L448,284 L862,284 L862,186" fill="none" stroke="#5E35B1" stroke-width="2" stroke-dasharray="7 5"/>
+
+  <!-- Instances -->
+  <rect x="40" y="200" width="180" height="70" rx="8" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+  <text x="130" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Writer</text>
+  <text x="130" y="252" font-size="14" text-anchor="middle" fill="#333">reads and writes</text>
+
+  <rect x="250" y="200" width="180" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="340" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica 1</text>
+  <text x="340" y="252" font-size="14" text-anchor="middle" fill="#333">reads only</text>
+
+  <rect x="460" y="200" width="180" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="550" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica 2</text>
+  <text x="550" y="252" font-size="14" text-anchor="middle" fill="#333">reads only</text>
+
+  <rect x="670" y="200" width="180" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="760" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica 3</text>
+  <text x="760" y="252" font-size="14" text-anchor="middle" fill="#333">reads only</text>
+
+  <!-- Custom endpoint (bottom) -->
+  <line x1="655" y1="340" x2="655" y2="288" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="505" y="340" width="300" height="64" rx="8" fill="#EDE7F6" stroke="#5E35B1" stroke-width="2"/>
+  <text x="655" y="367" font-size="16" font-weight="bold" text-anchor="middle" fill="#311B92">Custom endpoint</text>
+  <text x="655" y="389" font-size="14" text-anchor="middle" fill="#333">a group you choose, such as reporting</text>
+</svg>

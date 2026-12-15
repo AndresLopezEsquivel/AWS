@@ -41,6 +41,54 @@
 - Aurora keeps scanning the copies for errors and repairs them automatically.
 - The volume keeps all these copies however many instances the cluster has, even with only one instance.
 
+## Replicas, endpoints and failover
+
+### What are the writer instance and Aurora Replicas?
+
+- The writer (primary instance) runs every statement that changes data or the database's structure, such as `INSERT`, `UPDATE` or `CREATE TABLE`.
+- Aurora Replicas only read. Use them to spread read work, such as reports or searches, away from the writer.
+- All instances read the same cluster volume (see [What is the cluster volume, and how is it stored across Availability Zones?](#what-is-the-cluster-volume-and-how-is-it-stored-across-availability-zones)), so replicas don't keep their own copy of the data.
+- Replica lag is how far a replica is behind the writer. It's usually well under 100 milliseconds, and grows when data changes fast.
+- Replicas are also the standby instances: if the writer fails, one of them takes its place.
+
+### How many Aurora Replicas can a cluster have?
+
+- A cluster can have up to 15 Aurora Replicas, plus the one writer (see [What is a DB cluster?](#what-is-a-db-cluster)).
+- You can spread the replicas across the Availability Zones that the cluster uses.
+- AWS recommends placing the writer and at least one replica in different AZs, so the database survives the loss of one AZ.
+- For a replica that will take over from the writer, AWS recommends the same instance class (size) as the writer.
+
+### What are the cluster, reader, custom and instance endpoints?
+
+![Aurora endpoints: the cluster endpoint points to the writer, the instance endpoint to one replica, the reader endpoint to all replicas, and a custom endpoint to a chosen group](img/aurora-endpoints.svg)
+
+- An endpoint is a hostname that applications use to connect to the database. Aurora gives you several, each pointing to different instances.
+- The cluster endpoint (or writer endpoint) always points to the current writer. Use it for anything that changes data.
+- The reader endpoint spreads connections across the Aurora Replicas. It balances connections, not single queries: every query on one connection goes to the same replica.
+- If the cluster has no replicas, the reader endpoint connects to the writer.
+- A custom endpoint points to a group of instances you choose, such as larger replicas for reports. A cluster can have up to 5.
+- An instance endpoint points to one specific instance. It's mainly for finding problems on that instance; for special jobs, AWS recommends custom endpoints instead.
+- Every instance has one instance endpoint, the writer included. Unlike the cluster and reader endpoints, it doesn't switch to another instance if its instance becomes unavailable.
+
+### What happens when the writer fails?
+
+![Aurora failover: the writer fails, Aurora promotes the tier-0 replica to writer, and the cluster endpoint follows it](img/aurora-failover.svg)
+
+- Failover is how Aurora replaces a failed writer. It happens automatically.
+- With replicas: Aurora promotes one replica to be the new writer (see [What are failover priority tiers?](#what-are-failover-priority-tiers)). Service is usually back in under 60 seconds, often under 30.
+- The cluster endpoint then points to the new writer, so applications reconnect to the same hostname.
+- During failover, reads and writes sent to the writer fail for a short time, so applications should retry.
+- Without replicas: Aurora recovers the writer in the same AZ, which usually takes under 10 minutes. Promoting a replica is much faster.
+- If the whole AZ fails and no instance runs in another AZ, you must create new instances in another AZ yourself.
+
+### What are failover priority tiers?
+
+- Each replica has a priority tier, from 0 (highest) to 15 (lowest). It decides which replica Aurora promotes first.
+- Aurora promotes the replica with the highest priority, that is, the lowest tier number.
+- If several replicas share that tier, Aurora picks the largest one. If they're also the same size, it picks any of them.
+- After five failed promotion attempts, Aurora stops using the tiers.
+- Give tier 0 to a replica in another AZ, the same size as the writer, so the best replacement goes first.
+
 ## Sources
 
 - [Aurora User Guide: What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -63,3 +111,26 @@
   - How many copies of the data does Aurora keep?
   - How are damaged copies repaired?
   - How far behind the writer are Aurora Replicas?
+- [Aurora User Guide: Replication with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html)
+  - What do Aurora Replicas do, and how many can a cluster have?
+  - How far behind the writer are replicas?
+  - Which AZs and instance class should replicas use?
+- [Aurora User Guide: Amazon Aurora endpoint connections](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html)
+  - What does the writer handle?
+  - Where does the reader endpoint point during failover?
+  - Which endpoints switch to another instance when one becomes unavailable?
+- [Aurora User Guide: Cluster endpoints](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Cluster.html)
+  - Where does the cluster endpoint point, and what happens on failover?
+- [Aurora User Guide: Reader endpoints](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html)
+  - Does the reader endpoint balance connections or queries?
+  - Where does it connect when there are no replicas?
+- [Aurora User Guide: Custom endpoints](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Custom.html)
+  - What is a custom endpoint, and how many can a cluster have?
+- [Aurora User Guide: Instance endpoints](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Instance.html)
+  - What is an instance endpoint for?
+  - Does every instance, the writer included, have an instance endpoint?
+- [Aurora User Guide: High availability for Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html)
+  - What happens when the writer fails, with and without replicas?
+  - How long does failover take?
+  - How do failover priority tiers work?
+  - How should instances be spread across AZs?
