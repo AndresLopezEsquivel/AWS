@@ -146,6 +146,64 @@
 - Provisioned fits steady workloads you can size in advance. Changing its class causes a short outage.
 - A mixed cluster can combine both, such as a provisioned writer for steady traffic and serverless readers for peaks.
 
+## Aurora Global Database
+
+### What is a global database?
+
+![Aurora global database: the primary Region's cluster volume replicates to read-only clusters in two secondary Regions](img/aurora-global-database.svg)
+
+- An Aurora global database is one database spread over several AWS Regions, each with its own Aurora cluster.
+- The primary Region holds the primary cluster: the only cluster that writes, that is, changes data.
+- Each secondary Region holds a read-only secondary cluster. Apps there read nearby data, with low latency.
+- Aurora copies the data at the storage level: from the primary's cluster volume to each secondary's volume.
+- The copying uses dedicated AWS infrastructure, not the database engine, so it barely slows the primary cluster.
+- Each secondary cluster has its own cluster volume, with its own copies of the data in that Region (see [What is the cluster volume, and how is it stored across Availability Zones?](#what-is-the-cluster-volume-and-how-is-it-stored-across-availability-zones)).
+- The global writer endpoint is one hostname that always points to the writer of the current primary cluster.
+- The global writer endpoint keeps its name after a switchover or failover, but apps must reconnect, like with any DNS name.
+- With write forwarding, a secondary cluster can accept writes and send them on to the primary cluster.
+
+### How many secondary Regions can it have?
+
+- A global database has one primary Region and up to 10 secondary Regions, so 11 Regions in all.
+- A secondary cluster can have up to 16 read-only instances, one more than a single cluster's 15 replicas.
+- A global database works only in some Regions, and only with some engine versions and instance classes.
+
+### How fast does data reach the other Regions?
+
+- Data usually reaches the secondary Regions in under 1 second after the primary cluster writes it.
+- This delay is called replication lag. CloudWatch shows it as the `AuroraGlobalDBRPOLag` metric, in milliseconds.
+- Because of this lag, a read in a secondary Region may not yet see the newest writes.
+
+### What is the difference between a switchover and a failover?
+
+![Switchover and failover: a switchover waits for the data and loses nothing; a failover doesn't wait and may lose writes](img/aurora-global-switchover-failover.svg)
+
+- A switchover and a failover both make a secondary cluster the new primary of the global database.
+- A switchover waits for the secondary to have all the data first; a failover doesn't.
+- A switchover is planned: you use it while all Regions are healthy, such as for maintenance or a recovery test.
+- In a switchover, Aurora waits until the chosen secondary has all the data, then makes the old primary read-only.
+- A switchover loses no data. On recent engine versions, writes are usually back in under 30 seconds.
+- After a switchover, the old primary becomes a secondary, so the global database keeps the same Regions.
+- A failover is unplanned: you use it when the primary Region has an outage, to write in another Region.
+- In a failover, Aurora doesn't wait for the data, so writes not yet copied to the secondary can be lost.
+- In a failover, the chosen secondary usually takes over in a few minutes. AWS recommends managed failover for outages.
+- When the old primary Region is healthy again, Aurora adds it back as a secondary.
+- AWS used to call a switchover a "managed planned failover", so older guides may use that name.
+- Switchover and managed failover need the same major and minor engine version in all clusters.
+
+### How does it help with disaster recovery (RPO and RTO)?
+
+- Disaster recovery means bringing a service back after a big failure, such as the loss of a whole Region.
+- The recovery point objective (RPO) is how much recent data you can afford to lose, measured in time.
+- The recovery time objective (RTO) is how long the service can be down before it's working again.
+- A global database survives the loss of a whole Region: a secondary Region takes over and accepts writes.
+- With a failover, the RPO is usually a few seconds: the replication lag at the moment of the outage.
+- The RTO is usually a few minutes in the AWS docs. AWS's product page says under 1 minute.
+- In Aurora PostgreSQL, the `rds.global_db_rpo` parameter sets the most lag allowed, in seconds (20 at least).
+- If every secondary falls further behind than that, the primary pauses commits until one catches up.
+- A switchover has an RPO of 0, but it needs a healthy primary, so it fits tests, not real outages.
+- Within one Region, failover to a replica handles the loss of an instance or an AZ (see [What happens when the writer fails?](#what-happens-when-the-writer-fails)).
+
 ## Sources
 
 - [Aurora User Guide: What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -209,3 +267,19 @@
   - What resumes a paused instance, and what keeps it awake?
 - [Aurora User Guide: Amazon Aurora Auto Scaling with Aurora Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html)
   - What does Aurora Auto Scaling add or remove?
+- [Aurora User Guide: Using Amazon Aurora Global Database](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html)
+  - What is a global database, and how does it replicate?
+  - How many secondary Regions and secondary instances can it have?
+  - How long does replication usually take, and does it slow the primary?
+  - What are its limits on Regions, engine versions and instance classes?
+- [Aurora User Guide: Using switchover or failover in Aurora Global Database](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html)
+  - How do a switchover and a managed failover work, and when do you use each?
+  - Can either one lose data, and how long do they take?
+  - What happens to the old primary Region?
+  - What RPO and RTO can you expect, and what does `rds.global_db_rpo` do?
+  - How do you track replication lag?
+- [Aurora User Guide: Connecting to Amazon Aurora Global Database](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-connecting.html)
+  - What is the global writer endpoint, and does it keep connections open?
+  - What does write forwarding do?
+- [Amazon Aurora Global Database](https://aws.amazon.com/rds/aurora/global-database/)
+  - What RPO and RTO does AWS state for a global database?

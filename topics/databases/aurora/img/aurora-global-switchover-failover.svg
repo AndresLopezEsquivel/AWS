@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="400" fill="#ffffff"/>
+
+  <!-- Switchover -->
+  <rect x="15" y="15" width="425" height="370" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="227" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Switchover (planned)</text>
+
+  <rect x="40" y="75" width="150" height="70" rx="8" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+  <text x="115" y="105" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Region A</text>
+  <text x="115" y="127" font-size="14" text-anchor="middle" fill="#333">primary, healthy</text>
+  <rect x="265" y="75" width="150" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="340" y="105" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Region B</text>
+  <text x="340" y="127" font-size="14" text-anchor="middle" fill="#333">secondary</text>
+  <line x1="190" y1="110" x2="261" y2="110" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="40" y="190" font-size="14" fill="#333">1. Aurora waits until B has all the data.</text>
+  <text x="40" y="215" font-size="14" fill="#333">2. A becomes read-only.</text>
+  <text x="40" y="240" font-size="14" fill="#333">3. B becomes the primary; A a secondary.</text>
+
+  <rect x="40" y="275" width="375" height="85" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="227" y="305" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">No data lost (RPO = 0)</text>
+  <text x="227" y="330" font-size="14" text-anchor="middle" fill="#333">For maintenance, tests</text>
+  <text x="227" y="350" font-size="14" text-anchor="middle" fill="#333">or moving the primary back.</text>
+
+  <!-- Failover -->
+  <rect x="460" y="15" width="425" height="370" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="672" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Failover (unplanned)</text>
+
+  <rect x="485" y="75" width="150" height="70" rx="8" fill="#FFCDD2" stroke="#C62828" stroke-width="3" stroke-dasharray="8 4"/>
+  <text x="560" y="105" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Region A</text>
+  <text x="560" y="127" font-size="14" text-anchor="middle" fill="#C62828">primary, down</text>
+  <rect x="710" y="75" width="150" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="785" y="105" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Region B</text>
+  <text x="785" y="127" font-size="14" text-anchor="middle" fill="#333">secondary</text>
+  <line x1="635" y1="110" x2="706" y2="110" stroke="#C62828" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+
+  <text x="485" y="190" font-size="14" fill="#333">1. Aurora doesn't wait for the data.</text>
+  <text x="485" y="215" font-size="14" fill="#333">2. B becomes the primary right away.</text>
+  <text x="485" y="240" font-size="14" fill="#333">3. When A is back, it joins as a secondary.</text>
+
+  <rect x="485" y="275" width="375" height="85" rx="8" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+  <text x="672" y="305" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Some writes may be lost</text>
+  <text x="672" y="330" font-size="14" text-anchor="middle" fill="#333">For a Region outage, to recover</text>
+  <text x="672" y="350" font-size="14" text-anchor="middle" fill="#333">writes in another Region.</text>
+</svg>

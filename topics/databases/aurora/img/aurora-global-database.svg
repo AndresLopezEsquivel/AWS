@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+
+  <!-- Primary Region -->
+  <rect x="15" y="15" width="380" height="440" rx="10" fill="#FFF8E1" stroke="#F9A825" stroke-width="2"/>
+  <text x="205" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Primary Region (reads and writes)</text>
+
+  <rect x="105" y="70" width="200" height="45" rx="8" fill="#ECEFF1" stroke="#546E7A" stroke-width="2"/>
+  <text x="205" y="98" font-size="16" text-anchor="middle" fill="#263238">Application</text>
+  <line x1="170" y1="115" x2="125" y2="166" stroke="#444" stroke-width="2" marker-end="url(#arrowg)"/>
+  <line x1="240" y1="115" x2="285" y2="166" stroke="#444" stroke-width="2" marker-end="url(#arrowg)"/>
+  <text x="80" y="145" font-size="14" fill="#333">writes</text>
+  <text x="285" y="145" font-size="14" fill="#333">reads</text>
+
+  <rect x="45" y="170" width="140" height="60" rx="8" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+  <text x="115" y="206" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Writer</text>
+  <rect x="225" y="170" width="140" height="60" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="295" y="206" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Replica</text>
+
+  <rect x="45" y="270" width="320" height="70" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="205" y="300" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">Cluster volume</text>
+  <text x="205" y="322" font-size="14" text-anchor="middle" fill="#333">3 AZs, 6 copies</text>
+
+  <text x="205" y="385" font-size="14" text-anchor="middle" fill="#333">Primary cluster: the only one</text>
+  <text x="205" y="407" font-size="14" text-anchor="middle" fill="#333">that changes data.</text>
+
+  <!-- Replication arrows -->
+  <text x="445" y="290" font-size="14" text-anchor="middle" fill="#1B5E20">storage-level</text>
+  <text x="445" y="310" font-size="14" text-anchor="middle" fill="#1B5E20">replication,</text>
+  <text x="445" y="330" font-size="14" text-anchor="middle" fill="#1B5E20">usually &lt; 1 s</text>
+
+  <!-- Secondary Region 1 -->
+  <rect x="505" y="15" width="380" height="205" rx="10" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="695" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Secondary Region 1 (read-only)</text>
+  <rect x="540" y="65" width="140" height="50" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="610" y="96" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Reader</text>
+  <rect x="710" y="65" width="140" height="50" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="780" y="96" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Reader</text>
+  <rect x="540" y="135" width="310" height="60" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="695" y="160" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">Cluster volume</text>
+  <text x="695" y="182" font-size="14" text-anchor="middle" fill="#333">its own copy of the data</text>
+
+  <!-- Secondary Region 2 -->
+  <rect x="505" y="250" width="380" height="205" rx="10" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="695" y="280" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Secondary Region 2 (read-only)</text>
+  <rect x="625" y="300" width="140" height="50" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="695" y="331" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Reader</text>
+  <rect x="540" y="370" width="310" height="60" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="695" y="395" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">Cluster volume</text>
+  <text x="695" y="417" font-size="14" text-anchor="middle" fill="#333">its own copy of the data</text>
+  <line x1="365" y1="285" x2="536" y2="170" stroke="#2E7D32" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="365" y1="330" x2="536" y2="397" stroke="#2E7D32" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>
