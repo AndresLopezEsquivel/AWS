@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" font-family="Helvetica, Arial, sans-serif">
+  <rect width="760" height="340" fill="#ffffff"/>
+  <text x="380" y="34" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">A paused Serverless v2 cluster: what you pay for</text>
+  <!-- compute layer -->
+  <rect x="30" y="60" width="700" height="120" rx="10" fill="#f4f6f7" stroke="#aab7b8"/>
+  <text x="50" y="88" font-size="16" font-weight="bold" fill="#333">Compute: DB instances (capacity, in ACUs)</text>
+  <rect x="80" y="104" width="160" height="60" rx="6" fill="#eaeded" stroke="#7f8c8d" stroke-dasharray="6 4"/>
+  <text x="160" y="130" font-size="15" text-anchor="middle" fill="#555">Writer</text>
+  <text x="160" y="150" font-size="14" text-anchor="middle" fill="#555">paused: 0 ACUs</text>
+  <rect x="290" y="104" width="160" height="60" rx="6" fill="#eaeded" stroke="#7f8c8d" stroke-dasharray="6 4"/>
+  <text x="370" y="130" font-size="15" text-anchor="middle" fill="#555">Reader</text>
+  <text x="370" y="150" font-size="14" text-anchor="middle" fill="#555">paused: 0 ACUs</text>
+  <rect x="490" y="119" width="220" height="30" rx="15" fill="#d5f5e3" stroke="#1e8449"/>
+  <text x="600" y="139" font-size="15" text-anchor="middle" fill="#145a32">No charge while paused</text>
+  <!-- storage layer -->
+  <rect x="30" y="200" width="700" height="110" rx="10" fill="#e8f1fb" stroke="#2e86c1"/>
+  <text x="50" y="228" font-size="16" font-weight="bold" fill="#1b4f72">Storage: the cluster volume</text>
+  <text x="380" y="260" font-size="15" text-anchor="middle" fill="#1b4f72">Keeps all the data, in three AZs, whether instances run or not</text>
+  <rect x="520" y="276" width="190" height="26" rx="13" fill="#fdebd0" stroke="#b9770e"/>
+  <text x="615" y="294" font-size="15" text-anchor="middle" fill="#7e5109">Still charged</text>
+</svg>

@@ -89,6 +89,63 @@
 - After five failed promotion attempts, Aurora stops using the tiers.
 - Give tier 0 to a replica in another AZ, the same size as the writer, so the best replacement goes first.
 
+## Aurora Serverless v2
+
+### What is Aurora Serverless v2?
+
+![Vertical and horizontal scaling: Serverless v2 grows one writer from 2 to 16 ACUs, while horizontal scaling adds readers and keeps one writer](img/aurora-vertical-horizontal.svg)
+
+- Aurora Serverless v2 is an on-demand, autoscaling way to run Aurora instances.
+- Each instance's capacity grows and shrinks with the workload by itself.
+- With a provisioned instance, you pick a fixed instance class (size).
+- With Serverless v2, you pick the `db.serverless` instance class and a capacity range instead.
+- Scaling happens while connections and transactions are open, usually with no pause in processing.
+- This is vertical scaling: each instance gets bigger or smaller, and the number of instances doesn't change.
+- Adding readers is horizontal scaling, which you do yourself or with Aurora Auto Scaling.
+- You pay only for the capacity you use. Usage is measured per second and charged in ACU-hours.
+- Storage works as in any Aurora cluster: the instances share the cluster volume (see [What is the cluster volume, and how is it stored across Availability Zones?](#what-is-the-cluster-volume-and-how-is-it-stored-across-availability-zones)).
+
+### What is an Aurora capacity unit (ACU)?
+
+![Aurora Serverless v2 scaling: capacity rises and falls in steps with the workload, stays under the maximum, and pauses at 0 ACUs after a quiet period](img/aurora-serverless-scaling.svg)
+
+- An ACU is the unit of Serverless v2 capacity: about 2 GiB of memory, with matching CPU and networking.
+- You set a minimum and a maximum number of ACUs for the cluster. Each Serverless v2 instance stays within that range.
+- The range goes from 0 to 384 ACUs. Older engine versions have a lower maximum: 128 or 256.
+- Capacity changes in steps as small as 0.5 ACU. The larger the current capacity, the larger the steps.
+
+### Can it scale down to zero?
+
+![A paused Serverless v2 cluster: the instances at 0 ACUs cost nothing, while the cluster volume that keeps the data is still charged](img/aurora-serverless-paused.svg)
+
+- Setting the minimum capacity to 0 ACUs lets an instance pause when it's idle. This is called auto-pause.
+- It needs Aurora MySQL 3.08.0 or later, or Aurora PostgreSQL 13.15, 14.12, 15.7, 16.3 or later.
+- On older versions, the minimum is 0.5 ACU.
+- An instance with no user connections pauses after an idle time you choose: from 5 minutes (the default) to 1 day.
+- While it's paused, you pay nothing for its capacity (compute), but you still pay for storage.
+- The cluster volume keeps your data whether the instances run or not (see [What is the cluster volume, and how is it stored across Availability Zones?](#what-is-the-cluster-volume-and-how-is-it-stored-across-availability-zones)).
+- A new connection resumes it, usually in about 15 seconds, or 30 seconds or more after a pause of over a day.
+- Some things keep an instance awake, such as an RDS Proxy connected to it, or a provisioned writer in the same cluster.
+
+### Can serverless and provisioned instances share a cluster?
+
+- A cluster with both serverless and provisioned instances is called a mixed-configuration cluster.
+- Either kind can be the writer or a reader.
+- For example, a provisioned writer with serverless readers, or a serverless writer with provisioned readers.
+- Serverless readers in priority tiers 0 and 1 (see [What are failover priority tiers?](#what-are-failover-priority-tiers)) never shrink below the writer's size.
+- That way, they can take over from the writer after a failover.
+- Serverless readers in tiers 2 to 15 scale on their own. If one becomes the writer, it may first need to scale up.
+
+### When does serverless fit better than provisioned?
+
+- Serverless fits workloads whose size changes or isn't known yet:
+  - traffic with sudden peaks or that's hard to predict;
+  - new applications, before you know how big they'll get;
+  - development and test databases, which scale down when nobody uses them;
+  - multi-tenant applications, such as one cluster per customer, where quiet clusters cost little.
+- Provisioned fits steady workloads you can size in advance. Changing its class causes a short outage.
+- A mixed cluster can combine both, such as a provisioned writer for steady traffic and serverless readers for peaks.
+
 ## Sources
 
 - [Aurora User Guide: What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -134,3 +191,21 @@
   - How long does failover take?
   - How do failover priority tiers work?
   - How should instances be spread across AZs?
+- [Aurora User Guide: Using Aurora Serverless v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html)
+  - What is Aurora Serverless v2, and how is it billed?
+  - Can it scale while transactions are open?
+  - Is it vertical or horizontal scaling?
+  - Which use cases does it fit?
+- [Aurora User Guide: How Aurora Serverless v2 works](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html)
+  - What is an ACU, and what capacity range is allowed by engine version?
+  - How small are the scaling steps?
+  - Can serverless and provisioned instances share a cluster?
+  - How do readers in tiers 0 and 1 scale with the writer?
+  - When do provisioned clusters fit better?
+- [Aurora User Guide: Scaling to zero ACUs with automatic pause and resume](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html)
+  - Which engine versions can pause at 0 ACUs?
+  - How long is the idle time before pausing?
+  - What do you pay while paused, and how long does resuming take?
+  - What resumes a paused instance, and what keeps it awake?
+- [Aurora User Guide: Amazon Aurora Auto Scaling with Aurora Replicas](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html)
+  - What does Aurora Auto Scaling add or remove?

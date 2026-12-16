@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <!-- left panel -->
+  <rect x="20" y="20" width="420" height="360" rx="10" fill="#f8f9fa" stroke="#ccc"/>
+  <text x="230" y="52" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Vertical: Serverless v2</text>
+  <text x="230" y="76" font-size="15" text-anchor="middle" fill="#555">The same instance gets bigger</text>
+  <rect x="60" y="210" width="90" height="60" rx="6" fill="#f5b041" stroke="#b9770e"/>
+  <text x="105" y="238" font-size="15" text-anchor="middle" fill="#222">Writer</text>
+  <text x="105" y="258" font-size="14" text-anchor="middle" fill="#222">2 ACUs</text>
+  <line x1="160" y1="230" x2="225" y2="230" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="240" y="120" width="170" height="150" rx="6" fill="#f5b041" stroke="#b9770e"/>
+  <text x="325" y="188" font-size="17" text-anchor="middle" fill="#222">Writer</text>
+  <text x="325" y="210" font-size="15" text-anchor="middle" fill="#222">16 ACUs</text>
+  <text x="230" y="320" font-size="15" text-anchor="middle" fill="#333">Aurora changes its capacity by itself</text>
+  <text x="230" y="342" font-size="15" text-anchor="middle" fill="#333">Number of instances: still 1</text>
+  <!-- right panel -->
+  <rect x="460" y="20" width="420" height="360" rx="10" fill="#f8f9fa" stroke="#ccc"/>
+  <text x="670" y="52" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Horizontal: more readers</text>
+  <text x="670" y="76" font-size="15" text-anchor="middle" fill="#555">Instances are added; each keeps its size</text>
+  <rect x="490" y="120" width="90" height="50" rx="6" fill="#f5b041" stroke="#b9770e"/>
+  <text x="535" y="150" font-size="15" text-anchor="middle" fill="#222">Writer</text>
+  <rect x="490" y="190" width="90" height="50" rx="6" fill="#5dade2" stroke="#21618c"/>
+  <text x="535" y="220" font-size="15" text-anchor="middle" fill="#222">Reader</text>
+  <line x1="595" y1="180" x2="660" y2="180" stroke="#444" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="680" y="100" width="90" height="50" rx="6" fill="#f5b041" stroke="#b9770e"/>
+  <text x="725" y="130" font-size="15" text-anchor="middle" fill="#222">Writer</text>
+  <rect x="680" y="160" width="90" height="50" rx="6" fill="#5dade2" stroke="#21618c"/>
+  <text x="725" y="190" font-size="15" text-anchor="middle" fill="#222">Reader</text>
+  <rect x="780" y="160" width="90" height="50" rx="6" fill="#5dade2" stroke="#21618c"/>
+  <text x="825" y="190" font-size="15" text-anchor="middle" fill="#222">Reader</text>
+  <rect x="680" y="220" width="90" height="50" rx="6" fill="#5dade2" stroke="#21618c"/>
+  <text x="725" y="250" font-size="15" text-anchor="middle" fill="#222">Reader</text>
+  <text x="670" y="320" font-size="15" text-anchor="middle" fill="#333">You add readers, or Aurora Auto Scaling does</text>
+  <text x="670" y="342" font-size="15" text-anchor="middle" fill="#333">Helps reads only: there is still one writer</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Helvetica, Arial, sans-serif">
+  <rect width="860" height="400" fill="#ffffff"/>
+  <text x="430" y="32" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Aurora Serverless v2: capacity follows the workload</text>
+  <!-- axes -->
+  <line x1="90" y1="60" x2="90" y2="300" stroke="#444" stroke-width="2"/>
+  <line x1="90" y1="300" x2="820" y2="300" stroke="#444" stroke-width="2"/>
+  <text x="455" y="330" font-size="15" text-anchor="middle" fill="#444">Time</text>
+  <text x="40" y="180" font-size="15" text-anchor="middle" fill="#444" transform="rotate(-90 40 180)">Capacity (ACUs)</text>
+  <text x="80" y="305" font-size="14" text-anchor="end" fill="#444">0</text>
+  <!-- max line -->
+  <line x1="90" y1="80" x2="820" y2="80" stroke="#8e44ad" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="815" y="72" font-size="14" text-anchor="end" fill="#8e44ad">Maximum capacity you set</text>
+  <!-- workload area -->
+  <path d="M90,300 L90,262 C140,258 170,240 210,225 C260,205 300,170 350,140 C390,118 440,120 480,135 C520,150 560,195 600,240 C620,262 640,280 660,300 Z" fill="#f5b041" fill-opacity="0.45"/>
+  <!-- capacity steps -->
+  <path d="M90,250 H150 V232 H200 V208 H250 V178 H300 V148 H340 V118 H460 V128 H500 V160 H540 V196 H580 V230 H620 V262 H710 V300 H820" fill="none" stroke="#2e86c1" stroke-width="3.5"/>
+  <!-- paused label -->
+  <rect x="676" y="200" width="140" height="46" rx="6" fill="#eaf2f8" stroke="#2e86c1"/>
+  <text x="744" y="219" font-size="14" text-anchor="middle" fill="#1b4f72">Idle a while:</text>
+  <text x="744" y="237" font-size="14" text-anchor="middle" fill="#1b4f72">pauses at 0 ACUs</text>
+  <!-- legend -->
+  <rect x="200" y="352" width="26" height="16" fill="#f5b041" fill-opacity="0.45"/>
+  <text x="234" y="365" font-size="15" fill="#333">Workload</text>
+  <line x1="360" y1="360" x2="392" y2="360" stroke="#2e86c1" stroke-width="3.5"/>
+  <text x="400" y="365" font-size="15" fill="#333">Capacity, in steps as small as 0.5 ACU</text>
+</svg>
