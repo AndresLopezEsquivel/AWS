@@ -35,9 +35,12 @@
 
 ### What is the cluster volume, and how is it stored across Availability Zones?
 
+![Aurora cluster volume: split into 10 GB segments, each holding many pages, and each page holding rows](img/aurora-volume-pages.svg)
+
 - The cluster volume is a single virtual disk, built on SSDs, that every instance in the cluster shares.
 - It keeps copies of the data in three Availability Zones (AZs) of one AWS Region. An AZ is one or more separate data centers in a Region.
 - Aurora splits the data into 10 GB pieces and stores 6 copies of each piece across the three AZs.
+- Each 10 GB piece, or segment, holds many pages, and each page holds rows of a table or entries of an index.
 - Aurora keeps scanning the copies for errors and repairs them automatically.
 - The volume keeps all these copies however many instances the cluster has, even with only one instance.
 
@@ -204,6 +207,67 @@
 - A switchover has an RPO of 0, but it needs a healthy primary, so it fits tests, not real outages.
 - Within one Region, failover to a replica handles the loss of an instance or an AZ (see [What happens when the writer fails?](#what-happens-when-the-writer-fails)).
 
+## Backups, Backtrack and cloning
+
+### How do automated backups and point-in-time restore work?
+
+![Point-in-time restore builds a new cluster from any time in the retention period; Backtrack rewinds the same cluster, up to 72 hours back](img/aurora-restore-backtrack.svg)
+
+- Aurora backs up every cluster automatically. Automated backups are always on; you can't turn them off.
+- Automated backups are continuous and incremental: Aurora keeps saving changes, not a full copy each time.
+- Aurora stores automated backups in Amazon S3. Writing them causes no slowdown or pause in the database.
+- The backup retention period sets how many days of backups Aurora keeps: from 1 to 35 days.
+- The retention period defaults to 7 days in the console, and to 1 day with the AWS CLI or the API.
+- Point-in-time restore (PITR) brings back the data as it was at any second within the retention period.
+- PITR always creates a new cluster. The original cluster keeps running, unchanged.
+- The earliest restorable time is the oldest point you can restore to, at the start of the retention period.
+- The latest restorable time is usually about 5 minutes before now, so the newest few minutes can't be restored yet.
+- In the console, a restore also creates the writer. With the CLI or API, you add the instances yourself.
+- When you delete a cluster, you can keep its automated backups; they still expire at the end of the retention period.
+
+### How are snapshots different from automated backups?
+
+- A DB cluster snapshot is a full copy of the cluster volume at one moment, often called a manual snapshot.
+- You take a manual snapshot whenever you want, for example before a risky change or before deleting a cluster.
+- Manual snapshots never expire. They stay until you delete them, even after the cluster itself is deleted.
+- Automated backups expire at the end of the retention period, and they're deleted with the cluster unless you keep them.
+- Automated backups let you restore to any second; a snapshot restores only to the moment it was taken.
+- Restoring a snapshot, like PITR, creates a new cluster; the original cluster isn't changed.
+- You can copy a manual snapshot to another Region, and share it with up to 20 other AWS accounts.
+- Aurora's automated backups can't be copied to another Region automatically, so a snapshot copy is the way to do that.
+- Automated backup storage is free up to the size of the cluster volume. Beyond that, you pay per GB-month.
+- A manual snapshot is free while it's within the retention period. After that, it's charged per GB-month.
+- AWS recommends taking a final snapshot before deleting a cluster, even if you keep its automated backups.
+
+### What is Backtrack, and which engine supports it?
+
+- Backtrack rewinds a cluster to an earlier time, in place: it's the same cluster, with no new one created.
+- Backtrack works only with Aurora MySQL (versions 2, 3 and 8.4). Aurora PostgreSQL doesn't support it.
+- Backtrack is useful to undo a mistake quickly, such as a `DELETE` without a `WHERE` clause.
+- A backtrack takes minutes. Restoring a large database with PITR or from a snapshot can take hours.
+- The backtrack window is how far back you can rewind a cluster. You set it, up to 72 hours.
+- You can enable Backtrack only when you create a cluster or restore one from a snapshot, not on an existing cluster.
+- To keep the history, Aurora stores change records, which are charged by the hour.
+- Backtracking causes a short disruption to the instances, so stop or pause applications first.
+- Backtrack doesn't replace backups: it covers at most 72 hours, and it changes the cluster you rewind.
+- Backtrack is available only in some Regions, so check the list before you plan on it.
+
+### What is database cloning?
+
+![Aurora cloning: right after cloning, the source and clone share all pages; when the clone changes a page, only that page gets a new copy](img/aurora-clone.svg)
+
+- A clone is a new Aurora cluster that starts with the same data as the source cluster.
+- A page is a fixed-size block of data: 16 KB in Aurora MySQL and 8 KB in Aurora PostgreSQL.
+- A clone starts out sharing the source's data pages instead of making its own copy of them.
+- Aurora uses copy-on-write: a page is copied only when the source or the clone changes it.
+- Because no data is copied at first, a clone is faster to create and uses less space than restoring a snapshot.
+- You pay extra storage only for changed pages. Pages that are still shared are charged once, to the source.
+- The source and the clone are separate: changes in one don't show up in the other.
+- Clones are useful for testing changes, trying new settings, or running heavy reports away from the source.
+- A cluster can have up to 15 copy-on-write clones. After that, each new clone is a full copy of the data.
+- A clone must be in the same Region as the source, but you can share it with other AWS accounts.
+- A clone can itself be the source of more clones, so you can clone a clone again.
+
 ## Sources
 
 - [Aurora User Guide: What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -226,6 +290,7 @@
   - How many copies of the data does Aurora keep?
   - How are damaged copies repaired?
   - How far behind the writer are Aurora Replicas?
+  - How big is a page?
 - [Aurora User Guide: Replication with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html)
   - What do Aurora Replicas do, and how many can a cluster have?
   - How far behind the writer are replicas?
@@ -283,3 +348,34 @@
   - What does write forwarding do?
 - [Amazon Aurora Global Database](https://aws.amazon.com/rds/aurora/global-database/)
   - What RPO and RTO does AWS state for a global database?
+- [Aurora User Guide: Overview of backing up and restoring an Aurora DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html)
+  - Are automated backups continuous, and can you turn them off?
+  - What is the retention period, and what is its default?
+  - Do backups slow the database, and where are they stored?
+  - What are the earliest and latest restorable times?
+- [Aurora User Guide: Restoring a DB cluster to a specified time](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-pitr.html)
+  - Does point-in-time restore create a new cluster?
+  - Do you add instances yourself after a restore?
+- [Aurora User Guide: Retaining automated backups](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.Retaining.html)
+  - What happens to automated backups when you delete a cluster?
+  - Why take a final snapshot, and can automated backups be copied to another Region?
+- [Aurora User Guide: Creating a DB cluster snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_CreateSnapshotCluster.html)
+  - Do manual snapshots expire?
+- [Aurora User Guide: Understanding Aurora backup storage usage](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-storage-backup.html)
+  - How much backup storage is free, and when are snapshots charged?
+  - Do manual snapshots survive deleting the cluster?
+- [Aurora User Guide: Sharing a DB cluster snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-share-snapshot.html)
+  - How many accounts can you share a snapshot with?
+- [Aurora User Guide: Copying a DB cluster snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-copy-snapshot.html)
+  - Can you copy a snapshot to another Region?
+- [Aurora User Guide: Backtracking an Aurora DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html)
+  - What does Backtrack do, and which engine and versions support it?
+  - How far back can it go, and when can you enable it?
+  - How fast is it compared with a restore, and does it disrupt the cluster?
+  - Is it a replacement for backups, and how is it charged?
+- [Aurora User Guide: Cloning a volume for an Aurora DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html)
+  - What is a clone, and how does copy-on-write work?
+  - What does a clone cost, and how many can a cluster have?
+  - Can a clone be in another Region, or be cloned again?
+- [Aurora User Guide: Cross-account cloning](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.Cross-Account.html)
+  - Can you share a clone with other AWS accounts?

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="330" fill="#ffffff"/>
+<rect x="15" y="15" width="260" height="300" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+<text x="145" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Cluster volume</text>
+<text x="145" y="67" font-size="14" text-anchor="middle" fill="#333">split into 10 GB segments</text>
+<rect x="45" y="85" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="75" y="111" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="115" y="85" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="145" y="111" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="185" y="85" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="215" y="111" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="45" y="137" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="75" y="163" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="115" y="137" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="145" y="163" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="185" y="137" width="60" height="42" rx="5" fill="#FFE0B2" stroke="#E65100" stroke-width="2.5"/>
+<text x="215" y="163" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="45" y="189" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="75" y="215" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="115" y="189" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="145" y="215" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="185" y="189" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="215" y="215" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="45" y="241" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="75" y="267" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="115" y="241" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="145" y="267" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<rect x="185" y="241" width="60" height="42" rx="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+<text x="215" y="267" font-size="14" text-anchor="middle" fill="#333">10 GB</text>
+<line x1="245" y1="137" x2="315" y2="80" stroke="#E65100" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="245" y1="179" x2="315" y2="300" stroke="#E65100" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="315" y="15" width="260" height="300" rx="10" fill="#FFF3E0" stroke="#E65100" stroke-width="2"/>
+<text x="445" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#BF360C">One 10 GB segment</text>
+<text x="445" y="67" font-size="14" text-anchor="middle" fill="#333">holds many pages</text>
+<rect x="343" y="85" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="378" y="85" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="413" y="85" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="448" y="85" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="483" y="85" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="518" y="85" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="343" y="118" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="378" y="118" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="413" y="118" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="448" y="118" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="483" y="118" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="518" y="118" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="343" y="151" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="378" y="151" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="413" y="151" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="448" y="151" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="483" y="151" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="518" y="151" width="29" height="27" rx="3" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5"/>
+<rect x="343" y="184" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="378" y="184" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="413" y="184" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="448" y="184" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="483" y="184" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="518" y="184" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="343" y="217" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="378" y="217" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="413" y="217" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="448" y="217" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="483" y="217" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="518" y="217" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="343" y="250" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="378" y="250" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="413" y="250" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="448" y="250" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="483" y="250" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<rect x="518" y="250" width="29" height="27" rx="3" fill="#fff" stroke="#607D8B" stroke-width="1"/>
+<text x="445" y="300" font-size="14" text-anchor="middle" fill="#333">… and many more</text>
+<line x1="547" y1="151" x2="615" y2="80" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="547" y1="178" x2="615" y2="300" stroke="#2E7D32" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="615" y="15" width="270" height="300" rx="10" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+<text x="750" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#1B5E20">One page</text>
+<text x="750" y="67" font-size="14" text-anchor="middle" fill="#333">16 KB (MySQL) or 8 KB (PostgreSQL)</text>
+<rect x="640" y="85" width="220" height="32" rx="4" fill="#ECEFF1" stroke="#607D8B"/>
+<text x="750" y="106" font-size="14" text-anchor="middle" fill="#333">page header</text>
+<rect x="640" y="125" width="220" height="32" rx="4" fill="#fff" stroke="#2E7D32"/>
+<text x="652" y="146" font-size="14" fill="#333">row: 1, Ana, Lima</text>
+<rect x="640" y="163" width="220" height="32" rx="4" fill="#fff" stroke="#2E7D32"/>
+<text x="652" y="184" font-size="14" fill="#333">row: 2, Ben, Oslo</text>
+<rect x="640" y="201" width="220" height="32" rx="4" fill="#fff" stroke="#2E7D32"/>
+<text x="652" y="222" font-size="14" fill="#333">row: 3, Chen, Kyoto</text>
+<rect x="640" y="239" width="220" height="32" rx="4" fill="#fff" stroke="#2E7D32"/>
+<text x="652" y="260" font-size="14" fill="#333">row: 4, Dana, Quito</text>
+<text x="750" y="300" font-size="14" text-anchor="middle" fill="#333">rows of a table, or index entries</text>
+</svg>

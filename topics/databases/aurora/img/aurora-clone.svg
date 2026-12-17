@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="360" fill="#ffffff"/>
+
+  <!-- Right after cloning -->
+  <rect x="15" y="15" width="425" height="330" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="227" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Right after cloning</text>
+  <rect x="40" y="70" width="150" height="55" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="115" y="103" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Source cluster</text>
+  <rect x="265" y="70" width="150" height="55" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="340" y="103" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">Clone</text>
+  <rect x="85" y="185" width="285" height="75" rx="8" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+  <text x="227" y="205" font-size="14" text-anchor="middle" fill="#333">shared pages</text>
+  <g font-size="15" font-weight="bold" text-anchor="middle" fill="#333">
+    <rect x="100" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="127" y="238">P1</text>
+    <rect x="167" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="194" y="238">P2</text>
+    <rect x="234" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="261" y="238">P3</text>
+    <rect x="301" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="328" y="238">P4</text>
+  </g>
+  <line x1="115" y1="125" x2="160" y2="181" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="340" y1="125" x2="295" y2="181" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="227" y="295" font-size="14" text-anchor="middle" fill="#333">No data is copied, so the clone is ready fast.</text>
+  <text x="227" y="320" font-size="14" text-anchor="middle" fill="#333">You pay for the shared pages only once.</text>
+
+  <!-- After a change -->
+  <rect x="460" y="15" width="425" height="330" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="672" y="45" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">After the clone changes page 3</text>
+  <rect x="485" y="70" width="150" height="55" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="560" y="103" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Source cluster</text>
+  <rect x="710" y="70" width="150" height="55" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="785" y="103" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">Clone</text>
+  <rect x="480" y="185" width="285" height="75" rx="8" fill="#ECEFF1" stroke="#607D8B" stroke-width="2"/>
+  <text x="622" y="205" font-size="14" text-anchor="middle" fill="#333">shared pages</text>
+  <g font-size="15" font-weight="bold" text-anchor="middle" fill="#333">
+    <rect x="495" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="522" y="238">P1</text>
+    <rect x="562" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="589" y="238">P2</text>
+    <rect x="629" y="215" width="55" height="35" rx="4" fill="#BBDEFB" stroke="#1565C0"/><text x="656" y="238">P3</text>
+    <rect x="696" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#607D8B"/><text x="723" y="238">P4</text>
+  </g>
+  <rect x="785" y="185" width="85" height="75" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="827" y="205" font-size="14" text-anchor="middle" fill="#333">clone only</text>
+  <rect x="800" y="215" width="55" height="35" rx="4" fill="#fff" stroke="#2E7D32"/>
+  <text x="827" y="238" font-size="15" font-weight="bold" text-anchor="middle" fill="#1B5E20">P3*</text>
+  <line x1="560" y1="125" x2="600" y2="181" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="760" y1="125" x2="700" y2="181" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="810" y1="125" x2="825" y2="181" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="672" y="295" font-size="14" text-anchor="middle" fill="#333">Only the changed page gets a new copy (P3*).</text>
+  <text x="672" y="320" font-size="14" text-anchor="middle" fill="#333">The source still uses the original P3.</text>
+</svg>

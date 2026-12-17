@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="900" height="440" fill="#ffffff"/>
+
+  <!-- Timeline -->
+  <text x="70" y="40" font-size="14" fill="#333">earliest restorable time</text>
+  <text x="790" y="40" font-size="14" text-anchor="end" fill="#333">latest restorable time (about 5 min ago)</text>
+  <rect x="70" y="52" width="720" height="30" rx="6" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="430" y="73" font-size="15" font-weight="bold" text-anchor="middle" fill="#0D47A1">Point-in-time restore: within the retention period (1–35 days)</text>
+  <line x1="790" y1="82" x2="790" y2="110" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="70" y1="82" x2="70" y2="110" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <line x1="40" y1="110" x2="840" y2="110" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="848" y="115" font-size="15" font-weight="bold" fill="#222">now</text>
+
+  <rect x="560" y="125" width="280" height="30" rx="6" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+  <text x="700" y="146" font-size="15" font-weight="bold" text-anchor="middle" fill="#BF360C">Backtrack: up to 72 hours</text>
+  <text x="40" y="148" font-size="14" fill="#757575">Not to scale</text>
+
+  <!-- Point-in-time restore -->
+  <rect x="15" y="185" width="425" height="240" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="227" y="215" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Point-in-time restore</text>
+  <rect x="40" y="240" width="150" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="115" y="270" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Cluster</text>
+  <text x="115" y="292" font-size="14" text-anchor="middle" fill="#333">keeps running</text>
+  <rect x="265" y="240" width="150" height="70" rx="8" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="340" y="270" font-size="16" font-weight="bold" text-anchor="middle" fill="#1B5E20">New cluster</text>
+  <text x="340" y="292" font-size="14" text-anchor="middle" fill="#333">at the chosen time</text>
+  <line x1="190" y1="275" x2="261" y2="275" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="40" y="350" font-size="14" fill="#333">• Builds a new cluster from the backups.</text>
+  <text x="40" y="375" font-size="14" fill="#333">• Aurora MySQL and Aurora PostgreSQL.</text>
+  <text x="40" y="400" font-size="14" fill="#333">• Can take hours on a large database.</text>
+
+  <!-- Backtrack -->
+  <rect x="460" y="185" width="425" height="240" rx="10" fill="#FAFAFA" stroke="#BDBDBD" stroke-width="1.5"/>
+  <text x="672" y="215" font-size="17" font-weight="bold" text-anchor="middle" fill="#222">Backtrack</text>
+  <rect x="485" y="240" width="150" height="70" rx="8" fill="#FFE0B2" stroke="#E65100" stroke-width="2"/>
+  <text x="560" y="270" font-size="16" font-weight="bold" text-anchor="middle" fill="#BF360C">Same cluster</text>
+  <text x="560" y="292" font-size="14" text-anchor="middle" fill="#333">earlier time</text>
+  <rect x="710" y="240" width="150" height="70" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="2"/>
+  <text x="785" y="270" font-size="16" font-weight="bold" text-anchor="middle" fill="#0D47A1">Cluster</text>
+  <text x="785" y="292" font-size="14" text-anchor="middle" fill="#333">now</text>
+  <line x1="710" y1="275" x2="639" y2="275" stroke="#444" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="485" y="350" font-size="14" fill="#333">• Rewinds the cluster in place; no new cluster.</text>
+  <text x="485" y="375" font-size="14" fill="#333">• Aurora MySQL only.</text>
+  <text x="485" y="400" font-size="14" fill="#333">• Takes minutes, with a short disruption.</text>
+</svg>
