@@ -6,7 +6,7 @@
 
 ## Databases
 
-- [Amazon Aurora](topics/databases/aurora/amazon-aurora.md)
+- [Amazon Aurora](topics/databases/aurora/README.md)
 - [Amazon RDS](topics/databases/rds/amazon-rds.md)
 
 ## Networking

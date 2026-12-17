@@ -1,0 +1,45 @@
+# Subject: Amazon Aurora
+
+## Topic 1: [What Aurora is](amazon-aurora.md#what-aurora-is)
+* [What is Amazon Aurora?](amazon-aurora.md#what-is-amazon-aurora)
+* [Which database engines is it compatible with?](amazon-aurora.md#which-database-engines-is-it-compatible-with)
+* [How is Aurora different from Amazon RDS?](amazon-aurora.md#how-is-aurora-different-from-amazon-rds)
+* [What is a DB cluster?](amazon-aurora.md#what-is-a-db-cluster)
+* [What is the cluster volume, and how is it stored across Availability Zones?](amazon-aurora.md#what-is-the-cluster-volume-and-how-is-it-stored-across-availability-zones)
+
+## Topic 2: [Replicas, endpoints and failover](amazon-aurora.md#replicas-endpoints-and-failover)
+* [What are the writer instance and Aurora Replicas?](amazon-aurora.md#what-are-the-writer-instance-and-aurora-replicas)
+* [How many Aurora Replicas can a cluster have?](amazon-aurora.md#how-many-aurora-replicas-can-a-cluster-have)
+* [What are the cluster, reader, custom and instance endpoints?](amazon-aurora.md#what-are-the-cluster-reader-custom-and-instance-endpoints)
+* [What happens when the writer fails?](amazon-aurora.md#what-happens-when-the-writer-fails)
+* [What are failover priority tiers?](amazon-aurora.md#what-are-failover-priority-tiers)
+
+## Topic 3: [Aurora Serverless v2](amazon-aurora.md#aurora-serverless-v2)
+* [What is Aurora Serverless v2?](amazon-aurora.md#what-is-aurora-serverless-v2)
+* [What is an Aurora capacity unit (ACU)?](amazon-aurora.md#what-is-an-aurora-capacity-unit-acu)
+* [Can it scale down to zero?](amazon-aurora.md#can-it-scale-down-to-zero)
+* [Can serverless and provisioned instances share a cluster?](amazon-aurora.md#can-serverless-and-provisioned-instances-share-a-cluster)
+* [When does serverless fit better than provisioned?](amazon-aurora.md#when-does-serverless-fit-better-than-provisioned)
+
+## Topic 4: [Aurora Global Database](amazon-aurora.md#aurora-global-database)
+* [What is a global database?](amazon-aurora.md#what-is-a-global-database)
+* [How many secondary Regions can it have?](amazon-aurora.md#how-many-secondary-regions-can-it-have)
+* [How fast does data reach the other Regions?](amazon-aurora.md#how-fast-does-data-reach-the-other-regions)
+* [What is the difference between a switchover and a failover?](amazon-aurora.md#what-is-the-difference-between-a-switchover-and-a-failover)
+* [How does it help with disaster recovery (RPO and RTO)?](amazon-aurora.md#how-does-it-help-with-disaster-recovery-rpo-and-rto)
+
+## Topic 5: [Backups, Backtrack and cloning](amazon-aurora.md#backups-backtrack-and-cloning)
+* [How do automated backups and point-in-time restore work?](amazon-aurora.md#how-do-automated-backups-and-point-in-time-restore-work)
+* [How are snapshots different from automated backups?](amazon-aurora.md#how-are-snapshots-different-from-automated-backups)
+* [What is Backtrack, and which engine supports it?](amazon-aurora.md#what-is-backtrack-and-which-engine-supports-it)
+* [What is database cloning?](amazon-aurora.md#what-is-database-cloning)
+
+## Topic 6: [Storage configurations and cost](amazon-aurora.md#storage-configurations-and-cost)
+* [What are Aurora Standard and Aurora I/O-Optimized?](amazon-aurora.md#what-are-aurora-standard-and-aurora-io-optimized)
+* [When is each one cheaper?](amazon-aurora.md#when-is-each-one-cheaper)
+* [How often can you switch between them?](amazon-aurora.md#how-often-can-you-switch-between-them)
+
+## Topic 7: [Security and connections](amazon-aurora.md#security-and-connections)
+* [How is Aurora data encrypted at rest?](amazon-aurora.md#how-is-aurora-data-encrypted-at-rest)
+* [What is IAM database authentication?](amazon-aurora.md#what-is-iam-database-authentication)
+* [How does RDS Proxy work with Aurora?](amazon-aurora.md#how-does-rds-proxy-work-with-aurora)
