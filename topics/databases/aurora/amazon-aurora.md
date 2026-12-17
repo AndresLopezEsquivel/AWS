@@ -307,6 +307,52 @@
 - Instances with local NVMe storage, a fast disk attached to the server, need an engine restart: a brief downtime.
 - The 30-day limit lets you try Aurora I/O-Optimized for a month, then move back to Standard if it costs more.
 
+## Security and connections
+
+### How is Aurora data encrypted at rest?
+
+![To encrypt an unencrypted cluster, take a snapshot and restore it to a new cluster, choosing a KMS key](img/aurora-encryption-restore.svg)
+
+- Encryption at rest protects stored data: without the key, anyone who gets the disks or backups sees scrambled bytes.
+- An encrypted Aurora cluster encrypts all its data, including the cluster volume, logs, automated backups and snapshots.
+- Aurora encrypts data with AES-256 as it writes it and decrypts it as it reads, so applications need no changes.
+- AWS Key Management Service (KMS) creates and stores the encryption keys that Aurora uses, called KMS keys.
+- The KMS key can be an AWS owned key (the default), the AWS managed key `aws/rds`, or a customer managed key you control.
+- New Aurora clusters created on or after February 18, 2026, are encrypted by default with an AWS owned key.
+- You can't turn off encryption on an encrypted Aurora cluster, and you can't change its KMS key after creating it.
+- To encrypt an unencrypted cluster or change its key, restore a snapshot of it to a new cluster, choosing a KMS key.
+- For snapshots and copies, see [How are snapshots different from automated backups?](#how-are-snapshots-different-from-automated-backups)
+
+### What is IAM database authentication?
+
+![The application signs a token with its IAM credentials, connects to Aurora over SSL/TLS with it, and Aurora checks the token with IAM](img/aurora-iam-auth.svg)
+
+- IAM database authentication lets you log in to an Aurora database with an IAM identity instead of a database password.
+- IAM (Identity and Access Management) is the AWS service that controls who can do what in an AWS account.
+- Instead of a password, the client sends an authentication token, signed with its IAM credentials and valid 15 minutes.
+- IAM database authentication works with Aurora MySQL and Aurora PostgreSQL; you turn it on for each cluster.
+- Connecting with IAM needs two things: an IAM policy that allows it, and a database user set up for IAM.
+- With IAM database authentication, traffic is encrypted with SSL/TLS, the standard protocol for data in transit.
+- IAM database authentication lets you manage access to many clusters centrally in IAM, not user by user on each one.
+- Applications on EC2 can use the instance's IAM role credentials, so no database password is stored on the server.
+
+### How does RDS Proxy work with Aurora?
+
+![Many Lambda functions open short connections to RDS Proxy, which reuses a few connections to the writer and, through a read-only endpoint, to Aurora Replicas](img/aurora-rds-proxy.svg)
+
+- Amazon RDS Proxy is a managed proxy: a service that sits between applications and an Aurora cluster.
+- Opening a database connection costs time and memory, so many short ones, as from Lambda functions, can overload Aurora.
+- RDS Proxy keeps a pool of open connections and reuses them for one transaction after another: connection pooling.
+- Because connections are reused, many application connections share a much smaller number of database connections.
+- Most applications need no code changes; they just connect to the RDS Proxy endpoint instead of the cluster endpoint.
+- During a failover, RDS Proxy keeps most application connections open and sends them to the new writer.
+- RDS Proxy avoids waiting for DNS changes during failover; AWS says it can cut Aurora failover time by up to 66%.
+- For how failover itself works, see [What happens when the writer fails?](#what-happens-when-the-writer-fails)
+- The default RDS Proxy endpoint sends reads and writes to the writer; a read-only one sends reads to Aurora Replicas.
+- For Aurora's own endpoints, see [What are the cluster, reader, custom and instance endpoints?](#what-are-the-cluster-reader-custom-and-instance-endpoints)
+- RDS Proxy signs in to Aurora with a secret from AWS Secrets Manager or with IAM, and can require apps to use [IAM](#what-is-iam-database-authentication) too.
+- RDS Proxy must be in the same VPC as the Aurora cluster, and it can never be publicly accessible.
+
 ## Sources
 
 - [Aurora User Guide: What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -432,3 +478,38 @@
   - What do instances, storage and I/O cost under each configuration?
   - Does a global database still pay for replicated write I/O with Aurora I/O-Optimized?
   - Do Reserved Instances apply to both configurations?
+- [Aurora User Guide: Encrypting Amazon Aurora resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.html)
+  - What does Aurora encrypt at rest, and with which algorithm?
+  - Are new clusters encrypted by default, and with which key?
+  - Can you turn off encryption or change the KMS key?
+  - How do you encrypt an unencrypted cluster?
+  - What key does a cross-Region snapshot copy need, and which snapshots can't be shared?
+- [Aurora User Guide: AWS KMS key management](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Overview.Encryption.Keys.html)
+  - What are the AWS owned, AWS managed and customer managed keys?
+- [Aurora User Guide: IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html)
+  - What replaces the password, and how long does a token last?
+  - Which engines support it, and what are its benefits?
+  - When does AWS suggest using it?
+- [Aurora User Guide: Creating and using an IAM policy for IAM database access](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.IAMPolicy.html)
+  - Which IAM action and resource ARN allow a connection?
+- [Aurora User Guide: Connecting to your DB cluster using IAM authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.Connecting.html)
+  - How is a token generated, and what happens if it has expired?
+- [Aurora User Guide: Creating a database account using IAM authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.DBAccounts.html)
+  - How do you set up a database user for IAM in Aurora MySQL and Aurora PostgreSQL?
+- [Aurora User Guide: Enabling and disabling IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.Enabling.html)
+  - Is it on by default, and when can you turn it on?
+- [Aurora User Guide: Amazon RDS Proxy for Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.html)
+  - What does RDS Proxy do, and how does it reach the database?
+  - Must it be in the cluster's VPC, and can it be public?
+  - Which Aurora serverless versions does it work with?
+- [Aurora User Guide: RDS Proxy concepts and terminology](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy.howitworks.html)
+  - How do connection pooling, reuse and pinning work?
+  - What happens to connections during a failover?
+  - Is the proxy spread across Availability Zones?
+- [Aurora User Guide: Working with Amazon RDS Proxy endpoints](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/rds-proxy-endpoints.html)
+  - Where do the default and read-only proxy endpoints send connections?
+- [Amazon RDS Proxy FAQs](https://aws.amazon.com/rds/proxy/faqs/)
+  - How much can RDS Proxy cut failover time, and does it need code changes?
+  - Which engines does it support, and how does it help Lambda functions?
+- [Amazon RDS Proxy pricing](https://aws.amazon.com/rds/proxy/pricing/)
+  - How is RDS Proxy billed for provisioned and serverless Aurora?

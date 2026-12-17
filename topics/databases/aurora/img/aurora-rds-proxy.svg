@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="380" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">RDS Proxy pools connections to an Aurora cluster</text>
+
+  <g font-size="14" text-anchor="middle" fill="#222">
+    <rect x="30" y="60" width="130" height="40" rx="6" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/><text x="95" y="85">Lambda function</text>
+    <rect x="30" y="115" width="130" height="40" rx="6" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/><text x="95" y="140">Lambda function</text>
+    <rect x="30" y="170" width="130" height="40" rx="6" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/><text x="95" y="195">Lambda function</text>
+    <rect x="30" y="225" width="130" height="40" rx="6" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/><text x="95" y="250">Lambda function</text>
+    <rect x="30" y="280" width="130" height="40" rx="6" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/><text x="95" y="305">Lambda function</text>
+  </g>
+  <g stroke="#333" stroke-width="1.5">
+    <line x1="162" y1="80" x2="276" y2="170" marker-end="url(#arrow)"/>
+    <line x1="162" y1="135" x2="276" y2="180" marker-end="url(#arrow)"/>
+    <line x1="162" y1="190" x2="276" y2="190" marker-end="url(#arrow)"/>
+    <line x1="162" y1="245" x2="276" y2="200" marker-end="url(#arrow)"/>
+    <line x1="162" y1="300" x2="276" y2="210" marker-end="url(#arrow)"/>
+  </g>
+  <text x="220" y="352" font-size="15" text-anchor="middle" fill="#222">many short connections</text>
+
+  <rect x="280" y="130" width="180" height="120" rx="8" fill="#ede7f6" stroke="#7e57c2" stroke-width="2"/>
+  <text x="370" y="168" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">RDS Proxy</text>
+  <text x="370" y="192" font-size="14" text-anchor="middle" fill="#444">pool of open</text>
+  <text x="370" y="211" font-size="14" text-anchor="middle" fill="#444">connections,</text>
+  <text x="370" y="230" font-size="14" text-anchor="middle" fill="#444">reused</text>
+
+  <rect x="560" y="85" width="170" height="70" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="2"/>
+  <text x="645" y="115" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Writer</text>
+  <text x="645" y="137" font-size="14" text-anchor="middle" fill="#444">reads and writes</text>
+
+  <rect x="560" y="225" width="170" height="70" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="645" y="255" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Aurora Replicas</text>
+  <text x="645" y="277" font-size="14" text-anchor="middle" fill="#444">reads only</text>
+
+  <g stroke="#333" stroke-width="2">
+    <line x1="462" y1="160" x2="556" y2="115" marker-end="url(#arrow)"/>
+    <line x1="462" y1="172" x2="556" y2="127" marker-end="url(#arrow)"/>
+    <line x1="462" y1="220" x2="556" y2="260" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+  </g>
+  <text x="488" y="104" font-size="14" text-anchor="middle" fill="#222">default</text><text x="488" y="121" font-size="14" text-anchor="middle" fill="#222">endpoint</text>
+  <text x="500" y="268" font-size="14" text-anchor="middle" fill="#222">read-only</text><text x="500" y="285" font-size="14" text-anchor="middle" fill="#222">endpoint</text>
+  <text x="560" y="352" font-size="15" text-anchor="middle" fill="#222">few reused connections</text>
+</svg>

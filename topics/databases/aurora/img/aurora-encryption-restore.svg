@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="290" viewBox="0 0 760 290" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="760" height="290" fill="#ffffff"/>
+  <text x="380" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Encrypting an unencrypted cluster</text>
+
+  <rect x="555" y="55" width="170" height="60" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="2"/>
+  <text x="640" y="82" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">KMS key</text>
+  <text x="640" y="102" font-size="14" text-anchor="middle" fill="#444">from AWS KMS</text>
+  <line x1="640" y1="117" x2="640" y2="166" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="652" y="147" font-size="14" fill="#222">chosen at restore</text>
+
+  <rect x="35" y="170" width="170" height="70" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/>
+  <text x="120" y="200" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Unencrypted</text>
+  <text x="120" y="222" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">cluster</text>
+
+  <rect x="295" y="170" width="170" height="70" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="2"/>
+  <text x="380" y="200" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Unencrypted</text>
+  <text x="380" y="222" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">snapshot</text>
+
+  <rect x="555" y="170" width="170" height="70" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="2"/>
+  <text x="640" y="200" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">New encrypted</text>
+  <text x="640" y="222" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">cluster</text>
+
+  <line x1="207" y1="205" x2="291" y2="205" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="249" y="265" font-size="15" text-anchor="middle" fill="#222">1. take a snapshot</text>
+  <line x1="467" y1="205" x2="551" y2="205" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="509" y="265" font-size="15" text-anchor="middle" fill="#222">2. restore it</text>
+</svg>
