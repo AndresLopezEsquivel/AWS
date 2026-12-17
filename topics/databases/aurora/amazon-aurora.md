@@ -268,6 +268,45 @@
 - A clone must be in the same Region as the source, but you can share it with other AWS accounts.
 - A clone can itself be the source of more clones, so you can clone a clone again.
 
+## Storage configurations and cost
+
+### What are Aurora Standard and Aurora I/O-Optimized?
+
+![Aurora Standard charges for instances, storage and each I/O request; Aurora I/O-Optimized charges more for instances and storage but nothing for I/O](img/aurora-storage-cost.svg)
+
+- A storage configuration sets how Aurora bills a cluster's storage: either Aurora Standard or Aurora I/O-Optimized.
+- An I/O operation is one read from or write to the cluster volume, which Aurora performs as the database runs queries.
+- Aurora Standard charges for the DB instances, the storage used, and every I/O, at a rate per million requests.
+- Aurora I/O-Optimized charges only for the DB instances and storage; read and write I/O operations are free.
+- In exchange, Aurora I/O-Optimized has higher prices per instance-hour and per GB-month of storage than Aurora Standard.
+- Aurora Standard is the default when you create a cluster with the AWS CLI or API, where it's called `aurora`.
+- Aurora Standard works with every Aurora MySQL and Aurora PostgreSQL version.
+- Aurora I/O-Optimized needs a recent version, such as Aurora MySQL 3.03.1 or Aurora PostgreSQL 13.10 and higher.
+- The storage configuration applies to the whole cluster, provisioned and Aurora Serverless v2 instances alike.
+- Reserved Instances, a discount for committing to 1 or 3 years, apply to both Aurora storage configurations.
+- With Aurora I/O-Optimized, a global database still pays for the write I/O it replicates to other Regions.
+- Prices for backups, snapshots and Backtrack are the same under both Aurora storage configurations.
+
+### When is each one cheaper?
+
+- AWS's rule of thumb compares the I/O charges with the whole Aurora bill: instances, storage and I/O together.
+- Aurora I/O-Optimized can lower costs when I/O is 25% or more of the total Aurora bill.
+- AWS says Aurora I/O-Optimized can save up to 40% for such I/O-heavy workloads.
+- Aurora Standard is usually cheaper when I/O is less than 25% of the total Aurora bill.
+- Aurora I/O-Optimized also makes costs predictable: a burst of I/O no longer raises the bill.
+- To decide for a real workload, AWS suggests comparing instance, storage and I/O costs under both configurations.
+
+### How often can you switch between them?
+
+![You can switch an Aurora cluster from Standard to I/O-Optimized once every 30 days, and back to Standard at any time](img/aurora-storage-switch.svg)
+
+- You can change the storage configuration of an existing Aurora cluster; there's no need to create a new cluster.
+- You can switch an Aurora cluster from Standard to I/O-Optimized once every 30 days.
+- You can switch an Aurora cluster from I/O-Optimized back to Standard at any time.
+- Switching the storage configuration causes no downtime or reboot for most instances, Aurora Serverless v2 included.
+- Instances with local NVMe storage, a fast disk attached to the server, need an engine restart: a brief downtime.
+- The 30-day limit lets you try Aurora I/O-Optimized for a month, then move back to Standard if it costs more.
+
 ## Sources
 
 - [Aurora User Guide: What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html)
@@ -283,6 +322,9 @@
   - Does adding an instance copy data?
   - Does the volume grow and shrink by itself, and what do you pay for?
   - Does replication depend on the number of instances?
+  - What do Aurora Standard and Aurora I/O-Optimized charge for?
+  - At what share of I/O spending is each one cheaper?
+  - How often can you switch, and does switching cause downtime?
 - [Aurora User Guide: Quotas and constraints](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Limits.html)
   - How big can a cluster volume grow, by engine version?
 - [Amazon Aurora FAQs](https://aws.amazon.com/rds/aurora/faqs/)
@@ -291,6 +333,9 @@
   - How are damaged copies repaired?
   - How far behind the writer are Aurora Replicas?
   - How big is a page?
+  - How often can you switch to Aurora I/O-Optimized, and back?
+  - How much can Aurora I/O-Optimized save, and does it work with Reserved Instances?
+  - Do backup, snapshot and Backtrack prices change with Aurora I/O-Optimized?
 - [Aurora User Guide: Replication with Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Replication.html)
   - What do Aurora Replicas do, and how many can a cluster have?
   - How far behind the writer are replicas?
@@ -379,3 +424,11 @@
   - Can a clone be in another Region, or be cloned again?
 - [Aurora User Guide: Cross-account cloning](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.Cross-Account.html)
   - Can you share a clone with other AWS accounts?
+- [Aurora User Guide: Supported Regions and Aurora DB engines for cluster storage configurations](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.Aurora_Fea_Regions_DB-eng.Feature.storage-type.html)
+  - Which Aurora versions support Aurora I/O-Optimized?
+- [Amazon RDS API Reference: CreateDBCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBCluster.html)
+  - What is the default storage type for a new Aurora cluster?
+- [Amazon Aurora pricing](https://aws.amazon.com/rds/aurora/pricing/)
+  - What do instances, storage and I/O cost under each configuration?
+  - Does a global database still pay for replicated write I/O with Aurora I/O-Optimized?
+  - Do Reserved Instances apply to both configurations?

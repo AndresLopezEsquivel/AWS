@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Helvetica, Arial, sans-serif">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">One month's Aurora bill, split by cost</text>
+  <text x="380" y="52" font-size="14" text-anchor="middle" fill="#555">Each bar is a whole bill; each block is one part of it. Not to scale.</text>
+
+  <!-- Legend -->
+  <rect x="140" y="72" width="18" height="18" fill="#ffe8cc" stroke="#d9822b"/>
+  <text x="166" y="86" font-size="14" fill="#333">DB instances</text>
+  <rect x="290" y="72" width="18" height="18" fill="#e3f4e8" stroke="#2f8a4c"/>
+  <text x="316" y="86" font-size="14" fill="#333">Storage (GB-month)</text>
+  <rect x="475" y="72" width="18" height="18" fill="#dbeafe" stroke="#3b6fd4"/>
+  <text x="501" y="86" font-size="14" fill="#333">I/O requests</text>
+
+  <!-- Standard -->
+  <text x="20" y="148" font-size="16" font-weight="bold" fill="#222">Aurora</text>
+  <text x="20" y="168" font-size="16" font-weight="bold" fill="#222">Standard</text>
+  <rect x="120" y="120" width="300" height="64" fill="#ffe8cc" stroke="#d9822b" stroke-width="2"/>
+  <text x="270" y="157" font-size="15" text-anchor="middle" fill="#222">Instances</text>
+  <rect x="420" y="120" width="90" height="64" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="2"/>
+  <text x="465" y="157" font-size="15" text-anchor="middle" fill="#222">Storage</text>
+  <rect x="510" y="120" width="210" height="64" fill="#dbeafe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="615" y="149" font-size="15" text-anchor="middle" fill="#222">I/O: charged per</text>
+  <text x="615" y="169" font-size="15" text-anchor="middle" fill="#222">million requests</text>
+  <text x="120" y="210" font-size="14" fill="#444">Lower instance and storage prices, plus a charge for every read and write I/O.</text>
+
+  <!-- I/O-Optimized -->
+  <text x="20" y="278" font-size="16" font-weight="bold" fill="#222">Aurora I/O-</text>
+  <text x="20" y="298" font-size="16" font-weight="bold" fill="#222">Optimized</text>
+  <rect x="120" y="250" width="360" height="64" fill="#ffe8cc" stroke="#d9822b" stroke-width="2"/>
+  <text x="300" y="279" font-size="15" text-anchor="middle" fill="#222">Instances</text>
+  <text x="300" y="299" font-size="14" text-anchor="middle" fill="#444">(higher price per hour)</text>
+  <rect x="480" y="250" width="130" height="64" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="2"/>
+  <text x="545" y="279" font-size="15" text-anchor="middle" fill="#222">Storage</text>
+  <text x="545" y="299" font-size="14" text-anchor="middle" fill="#444">(higher price)</text>
+  <text x="626" y="279" font-size="15" fill="#3b6fd4">No I/O</text>
+  <text x="626" y="299" font-size="15" fill="#3b6fd4">charges</text>
+  <text x="120" y="336" font-size="14" fill="#444">Higher instance and storage prices, but no charge for read and write I/O.</text>
+</svg>

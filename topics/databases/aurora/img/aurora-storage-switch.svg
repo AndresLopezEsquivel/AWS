@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="210" viewBox="0 0 760 210" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="760" height="210" fill="#ffffff"/>
+  <text x="380" y="30" font-size="18" font-weight="bold" text-anchor="middle" fill="#222">Switching storage configurations</text>
+
+  <rect x="40" y="90" width="220" height="80" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="2"/>
+  <text x="150" y="126" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Aurora Standard</text>
+  <text x="150" y="148" font-size="14" text-anchor="middle" fill="#444">pay per I/O request</text>
+
+  <rect x="500" y="90" width="220" height="80" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="610" y="126" font-size="16" font-weight="bold" text-anchor="middle" fill="#222">Aurora I/O-Optimized</text>
+  <text x="610" y="148" font-size="14" text-anchor="middle" fill="#444">no I/O charges</text>
+
+  <line x1="262" y1="110" x2="496" y2="110" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="380" y="98" font-size="15" text-anchor="middle" fill="#222">once every 30 days</text>
+
+  <line x1="498" y1="152" x2="264" y2="152" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="380" y="178" font-size="15" text-anchor="middle" fill="#222">any time</text>
+
+</svg>
