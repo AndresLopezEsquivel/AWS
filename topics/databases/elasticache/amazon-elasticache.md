@@ -42,6 +42,45 @@
 - Pub/Sub messaging lets publishers send messages to a channel, and every subscriber to that channel receives them.
 - Semantic caching for generative AI reuses a stored answer for a similar question, avoiding a costly model call.
 
+## Engines
+
+### Which engines does ElastiCache support?
+
+- ElastiCache supports three engines, the cache software that stores the data: Valkey, Redis OSS and Memcached.
+- Redis OSS is the open-source version of Redis, a popular in-memory store that holds many kinds of data.
+- Valkey is a fork of Redis OSS 7.2, created in 2024 and run by the Linux Foundation, a nonprofit group.
+- A fork is a copy of a software project's code that a new group then develops on its own.
+- Valkey is designed as a drop-in replacement for Redis OSS 7, so apps written for Redis OSS work with Valkey.
+- Memcached is an open-source in-memory cache that stores simple data, such as strings, under a key.
+- AWS prices ElastiCache for Valkey 33% lower on serverless and 20% lower on node-based than the other engines.
+- An existing Redis OSS cache can be upgraded to Valkey in place, with the same endpoint and minimal downtime.
+
+### How do Valkey and Redis OSS differ from Memcached?
+
+| Feature | Memcached | Valkey and Redis OSS |
+| --- | --- | --- |
+| Data types | Strings and objects | Many, such as sorted sets |
+| Replicas and failover | No | Yes |
+| Backup and restore | Serverless caches only | Yes |
+| Pub/Sub messaging | No | Yes |
+
+- Memcached stores strings and objects; Valkey and Redis OSS also store lists, hashes, sets, sorted sets and more.
+- Valkey and Redis OSS can copy data to replicas, which are copies of a node's data kept on other nodes.
+- With replicas, a Valkey or Redis OSS cache can fail over: a replica takes over automatically when the primary fails.
+- Valkey and Redis OSS can back up and restore data; Memcached can do so only as a serverless cache.
+- Valkey and Redis OSS support Pub/Sub messaging and geospatial indexes, which find items near a location.
+- Memcached is multithreaded: one Memcached node can use many processor cores at the same time.
+
+### How do you choose an engine?
+
+- AWS suggests Memcached when you need the simplest model possible and only need to cache objects.
+- Memcached also suits large nodes with many cores, and caches that add or remove nodes as demand changes.
+- Valkey or Redis OSS suits a cache that needs replicas and automatic failover, or backups of its data.
+- Valkey or Redis OSS also suits apps that need richer data types, such as sorted sets for a leaderboard.
+- See [What is ElastiCache commonly used for?](#what-is-elasticache-commonly-used-for) for leaderboards and Pub/Sub.
+- Between the two, Valkey costs less in ElastiCache and works with the same code and tools as Redis OSS.
+- Valkey 8.2 in ElastiCache adds native vector search, which finds stored items similar to a given one.
+
 ## Sources
 
 - [ElastiCache User Guide: What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html)
@@ -69,3 +108,17 @@
   - Which caches can use a public endpoint instead?
 - [ElastiCache User Guide: Regions and Availability Zones](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/RegionsAndAZs.html)
   - Does a cache run in one Region or across Regions?
+- [ElastiCache User Guide: Comparing Valkey, Memcached, and Redis OSS](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html)
+  - Which engines does ElastiCache support?
+  - Which data types, replication, backups and Pub/Sub does each engine support?
+  - When should you choose Memcached, and when Valkey or Redis OSS?
+- [AWS: What is Valkey?](https://aws.amazon.com/elasticache/what-is-valkey/)
+  - Where did Valkey come from, and who runs it?
+  - How is ElastiCache for Valkey priced compared with the other engines?
+- [ElastiCache User Guide: Upgrading from Redis OSS to Valkey](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VersionManagement.HowTo.cross-engine-upgrade.html)
+  - Is Valkey a drop-in replacement for Redis OSS?
+  - Can a Redis OSS cache be upgraded to Valkey, and what changes?
+- [AWS: Redis OSS vs. Memcached](https://aws.amazon.com/elasticache/redis-vs-memcached/)
+  - Why can Memcached use many processor cores?
+- [ElastiCache User Guide: Engine versions and upgrading](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html)
+  - Does Valkey include the features of Redis OSS 7.2?
