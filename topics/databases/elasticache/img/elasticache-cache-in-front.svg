@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/>
+    </marker>
+  </defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <!-- App -->
+  <rect x="40" y="105" width="170" height="90" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="2"/>
+  <text x="125" y="145" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a202c">Application</text>
+  <text x="125" y="170" text-anchor="middle" font-size="14" fill="#1a202c">app servers</text>
+  <!-- Cache -->
+  <rect x="510" y="30" width="210" height="90" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="2"/>
+  <text x="615" y="65" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a202c">ElastiCache</text>
+  <text x="615" y="90" text-anchor="middle" font-size="14" fill="#1a202c">in memory, sub-millisecond</text>
+  <!-- DB -->
+  <rect x="510" y="180" width="210" height="90" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="615" y="215" text-anchor="middle" font-size="17" font-weight="bold" fill="#1a202c">Database</text>
+  <text x="615" y="240" text-anchor="middle" font-size="14" fill="#1a202c">on disk, slower</text>
+  <!-- arrows -->
+  <line x1="210" y1="130" x2="506" y2="75" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="78" text-anchor="middle" font-size="15" fill="#1a202c">1. Read from the cache first</text>
+  <line x1="210" y1="170" x2="506" y2="225" stroke="#4a5568" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="238" text-anchor="middle" font-size="15" fill="#1a202c">2. On a miss, read the database</text>
+</svg>
