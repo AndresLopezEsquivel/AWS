@@ -216,6 +216,103 @@
 - AWS gives an example: adding ElastiCache to RDS for MySQL can cut costs by up to 55% [[4]].
 - A cache has its own price, so it saves money only when enough reads are cache hits.
 
+## High availability and scaling
+
+### What is a shard?
+
+- A shard is a group of one to six related nodes in a Valkey or Redis OSS cluster; its other name is node group [[6]].
+- One node in each shard is the primary, which takes the writes; the other nodes, up to five, are replicas [[6]] [[21]].
+- An application can read from any node in a shard, so replicas share the work of answering reads [[6]].
+- Replication is asynchronous: replicas get each change after the primary makes it, so they can be a bit behind [[22]].
+- Replication lag is how far behind the primary a replica is at a given moment.
+- If a shard has no replicas and its primary fails, all of the data in that shard is lost [[21]].
+- Memcached has no replicas; a Memcached cluster splits its data across its nodes instead, up to 60 of them [[6]].
+
+### What is cluster mode?
+
+![With cluster mode disabled, one shard holds all the data; with it enabled, each of three shards holds a third](img/elasticache-cluster-mode.svg)
+
+*Fig. 7. With cluster mode enabled, the data is split across several shards.*
+
+- Cluster mode is a Valkey and Redis OSS setting that decides whether a cluster can split its data across shards [[21]].
+- With cluster mode disabled, the cluster has exactly one shard, and every node holds all of the data (Fig. 7) [[22]].
+- With cluster mode enabled, a cluster can have up to 500 shards, and each one holds part of the data (Fig. 7) [[21]].
+- Splitting the data lets a cluster hold more than one node's memory can, and spreads writes over several primaries.
+- A cluster has a default quota, or limit, of 90 nodes, counting the primary and replicas of every shard [[22]].
+- With 90 nodes, you can have 90 shards with no replicas or 15 with five each; for more, request a quota increase [[22]].
+- With cluster mode disabled, an application uses the primary endpoint for writes and the reader endpoint for reads [[18]].
+- With cluster mode enabled, an application uses one configuration endpoint for both reads and writes [[18]].
+
+### How does Multi-AZ with automatic failover work?
+
+- Multi-AZ keeps at least one replica in a different AZ from the primary, so losing one AZ doesn't stop the cache [[20]].
+- Automatic failover means that ElastiCache replaces a failed primary with a replica, without any action from you [[20]].
+- ElastiCache promotes the replica with the least replication lag, so it becomes the new primary (Fig. 8) [[20]].
+
+![Before: the primary in AZ 1 fails. After: the replica in AZ 2 is the primary, and AZ 1 has a new replica](img/elasticache-failover.svg)
+
+*Fig. 8. A replica becomes the primary, and a new replica replaces the failed node.*
+
+- Writes can resume as soon as the replica is promoted, which typically takes just a few seconds [[20]].
+- The primary endpoint then leads to the new primary, so an application that uses it needs no changes [[20]].
+- ElastiCache also creates a new replica in the AZ of the failed primary, and replicas sync with the new primary (Fig. 8) [[20]].
+- A failover can lose a small amount of data: the last writes that hadn't reached the promoted replica yet [[20]].
+- Automatic failover is always on with cluster mode enabled; with it disabled, AWS recommends turning on Multi-AZ [[20]].
+
+### How does a node-based cluster scale?
+
+| Way to scale | When to use it | Does it need cluster mode enabled? |
+| --- | --- | --- |
+| Change to a larger node type | Each node needs more memory or computing power | No |
+| Add replicas to a shard | The cluster gets more reads than its nodes can handle | No |
+| Add shards to the cluster | The data doesn't fit in one shard, or one primary can't handle all the writes | Yes, because without it a cluster has only one shard |
+
+- Vertical scaling changes the node type, so each node has more or less memory and computing power [[23]].
+- Horizontal scaling changes the number of nodes, by adding or removing replicas or whole shards [[21]].
+- Adding replicas helps with reads; adding shards helps with writes, because each shard has its own primary [[21]].
+- With cluster mode enabled, a cluster can keep serving requests while it scales in either direction [[23]].
+- Auto Scaling adds or removes shards or replicas for you, to follow a target, such as CPU use, or a schedule [[24]].
+- Auto Scaling works only with Valkey and Redis OSS clusters that have cluster mode enabled [[24]].
+- A Memcached cluster scales by adding or removing nodes; changing its node type clears the cached data [[27]].
+
+### What is Global Datastore?
+
+- Global Datastore is an ElastiCache feature that copies a node-based cluster to clusters in other AWS Regions [[25]].
+- A global datastore has one primary cluster and secondary clusters in up to two other Regions (Fig. 9) [[26]].
+- The primary cluster takes reads and writes; the secondary clusters take only reads (Fig. 9) [[25]].
+
+![A primary cluster in Region 1 copies its changes to read-only secondary clusters in Regions 2 and 3](img/elasticache-global-datastore.svg)
+
+*Fig. 9. A primary cluster copies its changes to secondary clusters in other Regions.*
+
+- Changes are copied asynchronously, so a secondary cluster can be slightly behind the primary cluster [[25]].
+- Applications in another Region can read from the secondary cluster there, which is faster than reading from afar [[25]].
+- Global Datastore also helps with disaster recovery: a secondary cluster can take over if a whole Region has problems [[25]].
+- There is no automatic failover between Regions; you promote a secondary cluster to primary yourself [[26]].
+
+### How do nodes, shards and clusters differ?
+
+| Level | What it is | Which data it holds | Why add another one |
+| --- | --- | --- | --- |
+| Node | One server with its own RAM | A full copy of its shard's data | To handle more reads, or to take over if the primary fails |
+| Shard | A group of one to six nodes: a primary and up to five replicas | All of the cluster's data if it's the only shard; otherwise, a part of it | To hold more data or handle more writes |
+| Cluster | The whole cache, made of one or more shards | All of the data in the cache | To have a separate cache, for example for another application |
+
+| Level | Can it be spread across several AZs? | Can it be spread across several Regions? |
+| --- | --- | --- |
+| Node | No, a node runs in one AZ | No, a node runs in one Region |
+| Shard | Yes, each of its nodes can be in a different AZ | No, all of its nodes are in one Region |
+| Cluster | Yes, the nodes of all its shards can be in different AZs | No, all of its shards are in one Region |
+| Global datastore | Yes, each of its clusters can use several AZs | Yes, it links one primary cluster to secondary clusters in up to two other Regions |
+
+- In Valkey and Redis OSS, a cluster contains one or more shards, and each shard contains one to six nodes (Fig. 7) [[6]].
+- Nodes in the same shard hold the same data; different shards in a cluster hold different parts of the data [[22]].
+- For example, a cluster with three shards and two replicas per shard has nine nodes: three in each shard (Fig. 7).
+- Spreading a shard's nodes across AZs lets a replica in another AZ take over if the primary's AZ fails (Fig. 8) [[20]].
+- A cluster can't span several Regions: all of its shards and nodes must be in the same AWS Region [[6]].
+- To keep the data in several Regions, Global Datastore links separate clusters, each in its own Region (Fig. 9) [[25]].
+- In a Memcached cluster, the data is split directly across the nodes, so each node holds a different part [[6]].
+
 ## Sources
 
 1. [ElastiCache User Guide: What is Amazon ElastiCache?][1]
@@ -242,6 +339,8 @@
 6. [ElastiCache User Guide: ElastiCache components and features][6]
     - What is a node?
     - Do all the nodes of a cluster have to be in one Region?
+    - What is a shard, and what do its nodes do?
+    - How does Memcached split its data?
 7. [ElastiCache User Guide: Amazon VPCs and ElastiCache security][7]
     - Does a cache run inside a VPC?
     - Which caches can use a public endpoint instead?
@@ -277,10 +376,37 @@
     - Which data does data tiering move from memory to SSD?
 18. [ElastiCache User Guide: Finding connection endpoints][18]
     - Which endpoints does a node-based cluster have, and what is each one for?
+    - Which endpoint do you use with cluster mode disabled or enabled?
 19. [ElastiCache User Guide: Caching strategies][19]
     - What are lazy loading and write-through, and what are the pros and cons of each?
     - What is a TTL, and what does it not guarantee?
     - Why combine the strategies?
+20. [ElastiCache User Guide: Minimizing downtime by using Multi-AZ][20]
+    - What does Multi-AZ require, and when is automatic failover always on?
+    - What happens when a primary fails, and how long does it take?
+    - Can a failover lose data, and does the application need changes?
+21. [ElastiCache User Guide: Cluster mode disabled vs. enabled][21]
+    - How many shards and replicas can each kind of cluster have?
+    - What can you add or remove in each one?
+    - What happens to a shard without replicas when its node fails?
+22. [ElastiCache User Guide: Understanding replication][22]
+    - How do changes reach the replicas?
+    - What does each node hold, and what is the default node limit?
+23. [ElastiCache User Guide: Scaling clusters with cluster mode enabled][23]
+    - What are horizontal and vertical scaling?
+    - Can a cluster serve requests while it scales?
+24. [ElastiCache User Guide: Auto Scaling Valkey and Redis OSS clusters][24]
+    - What does Auto Scaling add or remove, and what does it follow?
+    - Which clusters can use it?
+25. [ElastiCache User Guide: Replication across Regions using global datastores][25]
+    - What is Global Datastore, and what is it for?
+    - What can the primary and secondary clusters do?
+26. [ElastiCache User Guide: Global datastore prerequisites and limitations][26]
+    - How many secondary Regions can there be?
+    - Is there automatic failover between Regions?
+27. [ElastiCache User Guide: Manual scaling for Memcached clusters][27]
+    - How does a Memcached cluster scale?
+    - What happens to the data when you change the node type?
 
 [1]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
 [2]: https://aws.amazon.com/caching/
@@ -301,3 +427,11 @@
 [17]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html
 [18]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Endpoints.html
 [19]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+[20]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html
+[21]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.Redis-RedisCluster.html
+[22]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.Redis.Groups.html
+[23]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/scaling-redis-cluster-mode-enabled.html
+[24]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoScaling.html
+[25]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastore.html
+[26]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-Getting-Started.html
+[27]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Scaling.Memcached.manually.html

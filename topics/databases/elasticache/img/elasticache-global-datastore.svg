@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="960" height="380" fill="#ffffff"/>
+<rect x="20" y="110" width="320" height="160" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="180" y="140" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Region 1</text>
+<rect x="60" y="155" width="240" height="95" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="180" y="199.5" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary cluster</text>
+<text x="180" y="221.5" font-size="15" text-anchor="middle" fill="#1f2937">Reads and writes</text>
+<rect x="620" y="20" width="320" height="155" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="780" y="50" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Region 2</text>
+<rect x="660" y="65" width="240" height="90" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="780" y="107.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Secondary cluster</text>
+<text x="780" y="129.0" font-size="15" text-anchor="middle" fill="#1f2937">Reads only</text>
+<rect x="620" y="205" width="320" height="155" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="780" y="235" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Region 3</text>
+<rect x="660" y="250" width="240" height="90" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="780" y="292.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Secondary cluster</text>
+<text x="780" y="314.0" font-size="15" text-anchor="middle" fill="#1f2937">Reads only</text>
+<line x1="300" y1="185" x2="658" y2="110" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="300" y1="210" x2="658" y2="295" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="480" y="190" font-size="15" text-anchor="middle" fill="#1f2937">Copies each change</text>
+<text x="480" y="211" font-size="15" text-anchor="middle" fill="#1f2937">asynchronously</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="960" height="440" fill="#ffffff"/>
+<rect x="15" y="15" width="455" height="410" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="242.5" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>Before</text>
+<text x="242.5" y="68" font-size="15" text-anchor="middle" fill="#1f2937">The primary in AZ 1 fails</text>
+<rect x="35" y="90" width="415" height="95" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="50" y="142" font-size="16" text-anchor="start" fill="#1f2937" font-weight='bold'>AZ 1</text>
+<rect x="125" y="105" width="300" height="65" rx="8" fill="#fde2e2" stroke="#c94a4a" stroke-width="1.5"/>
+<text x="275" y="132" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<text x="275" y="154" font-size="14" text-anchor="middle" fill="#1f2937">Fails</text>
+<rect x="35" y="200" width="415" height="95" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="50" y="252" font-size="16" text-anchor="start" fill="#1f2937" font-weight='bold'>AZ 2</text>
+<rect x="125" y="215" width="300" height="65" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="275" y="242" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<text x="275" y="264" font-size="14" text-anchor="middle" fill="#1f2937">Least replication lag</text>
+<rect x="35" y="310" width="415" height="95" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="50" y="362" font-size="16" text-anchor="start" fill="#1f2937" font-weight='bold'>AZ 3</text>
+<rect x="125" y="325" width="300" height="65" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="275" y="352" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<text x="275" y="374" font-size="14" text-anchor="middle" fill="#1f2937">A little further behind</text>
+<rect x="490" y="15" width="455" height="410" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="717.5" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>After</text>
+<text x="717.5" y="68" font-size="15" text-anchor="middle" fill="#1f2937">The replica in AZ 2 is promoted</text>
+<rect x="510" y="90" width="415" height="95" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="525" y="142" font-size="16" text-anchor="start" fill="#1f2937" font-weight='bold'>AZ 1</text>
+<rect x="600" y="105" width="300" height="65" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="750" y="132" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>New replica</text>
+<text x="750" y="154" font-size="14" text-anchor="middle" fill="#1f2937">Replaces the failed primary</text>
+<rect x="510" y="200" width="415" height="95" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="525" y="252" font-size="16" text-anchor="start" fill="#1f2937" font-weight='bold'>AZ 2</text>
+<rect x="600" y="215" width="300" height="65" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="750" y="242" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>New primary</text>
+<text x="750" y="264" font-size="14" text-anchor="middle" fill="#1f2937">Takes the writes</text>
+<rect x="510" y="310" width="415" height="95" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="525" y="362" font-size="16" text-anchor="start" fill="#1f2937" font-weight='bold'>AZ 3</text>
+<rect x="600" y="325" width="300" height="65" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="750" y="352" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<text x="750" y="374" font-size="14" text-anchor="middle" fill="#1f2937">Syncs with the new primary</text>
+</svg>

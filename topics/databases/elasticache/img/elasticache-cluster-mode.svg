@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="960" height="400" fill="#ffffff"/>
+<rect x="15" y="15" width="300" height="370" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="165.0" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>Cluster mode disabled</text>
+<text x="165.0" y="68" font-size="15" text-anchor="middle" fill="#1f2937">Always one shard</text>
+<rect x="335" y="15" width="610" height="370" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="640.0" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>Cluster mode enabled</text>
+<text x="640.0" y="68" font-size="15" text-anchor="middle" fill="#1f2937">Up to 500 shards; this example has three</text>
+<rect x="75" y="90" width="180" height="280" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="165" y="117" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Shard</text>
+<text x="165" y="139" font-size="15" text-anchor="middle" fill="#1f2937">All of the data</text>
+<rect x="95" y="155" width="140" height="50" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="165.0" y="185.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="95" y="230" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="165.0" y="260.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="95" y="300" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="165.0" y="330.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="350" y="90" width="180" height="280" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="440" y="117" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Shard 1</text>
+<text x="440" y="139" font-size="15" text-anchor="middle" fill="#1f2937">A third of the data</text>
+<rect x="370" y="155" width="140" height="50" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="440.0" y="185.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="370" y="230" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="440.0" y="260.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="370" y="300" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="440.0" y="330.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="550" y="90" width="180" height="280" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="640" y="117" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Shard 2</text>
+<text x="640" y="139" font-size="15" text-anchor="middle" fill="#1f2937">A third of the data</text>
+<rect x="570" y="155" width="140" height="50" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="640.0" y="185.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="570" y="230" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="640.0" y="260.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="570" y="300" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="640.0" y="330.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="750" y="90" width="180" height="280" rx="8" fill="#ffffff" stroke="#8a94a6" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="840" y="117" font-size="16" text-anchor="middle" fill="#1f2937" font-weight='bold'>Shard 3</text>
+<text x="840" y="139" font-size="15" text-anchor="middle" fill="#1f2937">A third of the data</text>
+<rect x="770" y="155" width="140" height="50" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="840.0" y="185.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="770" y="230" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="840.0" y="260.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="770" y="300" width="140" height="50" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="840.0" y="330.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+</svg>
