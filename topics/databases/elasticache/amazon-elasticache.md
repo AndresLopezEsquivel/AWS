@@ -26,7 +26,9 @@
 
 ![An application reads from ElastiCache first and reads the database only on a cache miss](img/elasticache-cache-in-front.svg)
 
-- An application can read data from the cache first, and go to the database only when the data isn't there.
+*Fig. 1. The application reads from the cache first, and from the database only on a cache miss.*
+
+- An application can read data from the cache first, and go to the database only when the data isn't there (Fig. 1).
 - Finding the data in the cache is a cache hit; not finding it there is a cache miss.
 - A cache hit is faster than a database query, because memory is much faster to read than disk.
 - Each cache hit is one less query, so the database can serve more users without bigger or more instances.
@@ -81,6 +83,72 @@
 - Between the two, Valkey costs less in ElastiCache and works with the same code and tools as Redis OSS.
 - Valkey 8.2 in ElastiCache adds native vector search, which finds stored items similar to a given one.
 
+## Serverless caches and node-based clusters
+
+### What is a serverless cache?
+
+- A serverless cache is an ElastiCache cache that you use without choosing or managing the servers behind it.
+- Creating a serverless cache takes only a name, and the cache is ready in under a minute.
+- A serverless cache scales automatically, so you don't have to plan how much memory or traffic it will need.
+- An application connects to a serverless cache through a single endpoint, the address of the cache (Fig. 2).
+- A serverless cache always stores its data across three Availability Zones (AZs), with a 99.99% availability SLA.
+- An SLA, or service level agreement, is the level of service that AWS commits to in writing.
+- AWS installs minor and patch updates on a serverless cache; you start the upgrade to a new major version.
+
+### What is a node-based cluster?
+
+![A serverless cache has one endpoint and AWS-run servers; a node-based cluster has nodes that you choose](img/elasticache-serverless-vs-node-based.svg)
+
+*Fig. 2. A serverless cache has one endpoint and AWS-run servers; a node-based cluster has nodes you choose.*
+
+- A node-based cluster is an ElastiCache cache made of one or more nodes that you choose yourself (Fig. 2).
+- A node is a server with a fixed amount of RAM; its node type sets how much memory and computing power it has.
+- You choose the node type, the number of nodes and their AZs; one AZ can hold several nodes, or even all of them (Fig. 3).
+- A node-based cluster can run in one AZ or several; its SLA is up to 99.99%, depending on how you set it up.
+
+![Three ways to place a primary and two replicas: all in one AZ, across two AZs, or one in each of three AZs](img/elasticache-node-az-layouts.svg)
+
+*Fig. 3. Three ways to place a primary and two replicas across AZs.*
+
+- You scale a node-based cluster yourself, or set up Auto Scaling, an optional feature that does it for you.
+- AWS still sets up the nodes, monitors them, replaces failed ones and installs software patches.
+- Each node has its own endpoint, and the cluster can also have shared endpoints that lead the app to the right node (Fig. 4).
+- A shared endpoint can be for writes (primary), for reads from replicas (reader) or for finding nodes (configuration) (Fig. 4).
+
+![Primary and reader endpoints lead to the primary and replicas; a configuration endpoint gives the app the list of nodes](img/elasticache-node-endpoints.svg)
+
+*Fig. 4. Shared endpoints lead the application to the nodes of a node-based cluster.*
+
+### How do you choose between them?
+
+| Feature | Serverless cache | Node-based cluster |
+| --- | --- | --- |
+| Setup | A name | Node type, number of nodes and AZs |
+| Scaling | Automatic | Manual, with optional Auto Scaling |
+| Availability Zones | Always three | One or several |
+| Encryption | Always on | Optional |
+| Global Datastore | No | Yes |
+| Data tiering | No | Yes, on some node types |
+
+- AWS recommends a serverless cache for most workloads, and especially for new ones.
+- A serverless cache suits traffic that has sudden spikes or is hard to predict, because it scales by itself.
+- A serverless cache also suits teams that don't want to plan capacity or manage servers.
+- A node-based cluster suits steady, predictable traffic that keeps most of the memory you pay for in use.
+- A node-based cluster is also the choice when you need control over the node type or where the nodes run.
+- Global Datastore, which copies a cache to other Regions, works only with node-based clusters.
+- Data tiering, which moves less-used data from memory to SSD disks, also works only with node-based clusters.
+
+### How is each one priced?
+
+- A serverless cache is pay-per-use: AWS charges for the data stored and for the requests the cache handles.
+- Stored data is billed in GB-hours; one GB-hour is one gigabyte kept in the cache for one hour.
+- Requests are billed in ElastiCache Processing Units (ECPUs); a simple read or write uses 1 ECPU per KB transferred.
+- A serverless cache is billed for a minimum amount of data: 100 MB for Valkey, 1 GB for the other engines.
+- A node-based cluster is billed per hour for each node, whether or not you use all of its capacity.
+- Reserved nodes cost up to 55% less than on-demand nodes, in exchange for a one-year or three-year commitment.
+- Serverless caches can't use reserved nodes, but Database Savings Plans can lower the price of either option.
+- A node-based cluster costs less when its memory stays mostly full; if much of it sits unused, serverless costs less.
+
 ## Sources
 
 - [ElastiCache User Guide: What is Amazon ElastiCache?](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html)
@@ -108,6 +176,7 @@
   - Which caches can use a public endpoint instead?
 - [ElastiCache User Guide: Regions and Availability Zones](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/RegionsAndAZs.html)
   - Does a cache run in one Region or across Regions?
+  - Can one AZ hold several nodes of a cluster?
 - [ElastiCache User Guide: Comparing Valkey, Memcached, and Redis OSS](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html)
   - Which engines does ElastiCache support?
   - Which data types, replication, backups and Pub/Sub does each engine support?
@@ -122,3 +191,17 @@
   - Why can Memcached use many processor cores?
 - [ElastiCache User Guide: Engine versions and upgrading](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html)
   - Does Valkey include the features of Redis OSS 7.2?
+- [ElastiCache User Guide: Choosing between ElastiCache serverless and node-based clusters](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.deployment.html)
+  - How do serverless caches and node-based clusters compare?
+  - When does AWS recommend each one?
+  - When does each one cost less?
+- [ElastiCache User Guide: How ElastiCache works](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.corecomponents.html)
+  - How do you create a serverless cache, and how does an application connect to it?
+  - What do you choose in a node-based cluster, and what does AWS still manage?
+- [Amazon ElastiCache pricing](https://aws.amazon.com/elasticache/pricing/)
+  - What are GB-hours and ECPUs, and what is the minimum data billed?
+  - How are nodes and reserved nodes billed?
+- [ElastiCache User Guide: Data tiering in ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html)
+  - Which data does data tiering move from memory to SSD?
+- [ElastiCache User Guide: Finding connection endpoints](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Endpoints.html)
+  - Which endpoints does a node-based cluster have, and what is each one for?

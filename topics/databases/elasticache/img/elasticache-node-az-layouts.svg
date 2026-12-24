@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="960" height="290" fill="#ffffff"/>
+<rect x="15" y="15" width="250" height="260" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="140.0" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>One AZ</text>
+<text x="140.0" y="68" font-size="15" text-anchor="middle" fill="#1f2937">All nodes together</text>
+<rect x="80" y="88" width="120" height="172" rx="8" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="140.0" y="110" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>AZ A</text>
+<rect x="88" y="122" width="104" height="36" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="140.0" y="145.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="88" y="166" width="104" height="36" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="140.0" y="189.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="88" y="210" width="104" height="36" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="140.0" y="233.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="280" y="15" width="270" height="260" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="415.0" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>Two AZs</text>
+<text x="415.0" y="68" font-size="15" text-anchor="middle" fill="#1f2937">Several nodes in one AZ</text>
+<rect x="290" y="88" width="120" height="172" rx="8" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="350.0" y="110" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>AZ A</text>
+<rect x="298" y="122" width="104" height="36" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="350.0" y="145.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="298" y="166" width="104" height="36" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="350.0" y="189.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="420" y="88" width="120" height="172" rx="8" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="480.0" y="110" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>AZ B</text>
+<rect x="428" y="122" width="104" height="36" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="480.0" y="145.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="565" y="15" width="380" height="260" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="755.0" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>Three AZs</text>
+<text x="755.0" y="68" font-size="15" text-anchor="middle" fill="#1f2937">One node in each AZ</text>
+<rect x="577" y="88" width="114" height="172" rx="8" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="634.0" y="110" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>AZ A</text>
+<rect x="585" y="122" width="98" height="36" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="634.0" y="145.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Primary</text>
+<rect x="698" y="88" width="114" height="172" rx="8" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="755.0" y="110" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>AZ B</text>
+<rect x="706" y="122" width="98" height="36" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="755.0" y="145.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+<rect x="819" y="88" width="114" height="172" rx="8" fill="#ffffff" stroke="#3b6fd4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="876.0" y="110" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>AZ C</text>
+<rect x="827" y="122" width="98" height="36" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="876.0" y="145.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Replica</text>
+</svg>
