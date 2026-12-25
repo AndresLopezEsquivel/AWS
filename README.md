@@ -7,7 +7,7 @@
 ## Databases
 
 - [Amazon Aurora](topics/databases/aurora/README.md)
-- [Amazon ElastiCache](topics/databases/elasticache/amazon-elasticache.md)
+- [Amazon ElastiCache](topics/databases/elasticache/README.md)
 - [Amazon RDS](topics/databases/rds/amazon-rds.md)
 
 ## Networking
