@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="205" viewBox="0 0 1000 205" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="1000" height="205" fill="#ffffff"/>
+<text x="500" y="34" font-size="17" text-anchor="middle" fill="#1f2937" font-weight='bold'>One DNS record in the hosted zone example.com</text>
+<rect x="20" y="55" width="260" height="80" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="150.0" y="82" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Name</text>
+<text x="150.0" y="113" font-size="17" text-anchor="middle" fill="#1f2937">www.example.com</text>
+<text x="150.0" y="162" font-size="15" text-anchor="middle" fill="#1f2937">The domain name that</text>
+<text x="150.0" y="182" font-size="15" text-anchor="middle" fill="#1f2937">the record applies to</text>
+<rect x="300" y="55" width="200" height="80" rx="8" fill="#ede4fb" stroke="#7c4dbd" stroke-width="1.5"/>
+<text x="400.0" y="82" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Type</text>
+<text x="400.0" y="113" font-size="17" text-anchor="middle" fill="#1f2937">A</text>
+<text x="400.0" y="162" font-size="15" text-anchor="middle" fill="#1f2937">The kind of information</text>
+<text x="400.0" y="182" font-size="15" text-anchor="middle" fill="#1f2937">the record holds</text>
+<rect x="520" y="55" width="220" height="80" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="630.0" y="82" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Value</text>
+<text x="630.0" y="113" font-size="17" text-anchor="middle" fill="#1f2937">192.0.2.44</text>
+<text x="630.0" y="162" font-size="15" text-anchor="middle" fill="#1f2937">The answer that DNS</text>
+<text x="630.0" y="182" font-size="15" text-anchor="middle" fill="#1f2937">returns for this name</text>
+<rect x="760" y="55" width="220" height="80" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="870.0" y="82" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>TTL</text>
+<text x="870.0" y="113" font-size="17" text-anchor="middle" fill="#1f2937">300 seconds</text>
+<text x="870.0" y="162" font-size="15" text-anchor="middle" fill="#1f2937">How long a DNS resolver</text>
+<text x="870.0" y="182" font-size="15" text-anchor="middle" fill="#1f2937">can cache the record</text>
+</svg>
