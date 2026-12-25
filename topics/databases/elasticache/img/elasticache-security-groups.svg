@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="960" height="420" fill="#ffffff"/>
+<rect x="15" y="15" width="930" height="390" rx="8" fill="#f5f7fa" stroke="#8a94a6" stroke-width="1.5"/>
+<text x="480" y="45" font-size="18" text-anchor="middle" fill="#1f2937" font-weight='bold'>VPC</text>
+<rect x="45" y="70" width="300" height="145" rx="8" fill="#ffffff" stroke="#7e57c2" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="195.0" y="98" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>App security group</text>
+<rect x="85" y="115" width="220" height="75" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="195.0" y="147.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>App server</text>
+<text x="195.0" y="168.0" font-size="14" text-anchor="middle" fill="#1f2937">EC2 instance</text>
+<rect x="45" y="240" width="300" height="145" rx="8" fill="#ffffff" stroke="#7e57c2" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="195.0" y="268" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Another security group</text>
+<rect x="85" y="285" width="220" height="75" rx="8" fill="#fde2e2" stroke="#c94a4a" stroke-width="1.5"/>
+<text x="195.0" y="317.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Other server</text>
+<text x="195.0" y="338.0" font-size="14" text-anchor="middle" fill="#1f2937">EC2 instance</text>
+<rect x="610" y="70" width="305" height="315" rx="8" fill="#ffffff" stroke="#7e57c2" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="762.5" y="98" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Cache security group</text>
+<text x="762" y="122" font-size="14" text-anchor="middle" fill="#1f2937">Inbound rule: allow port 6379</text>
+<text x="762" y="143" font-size="14" text-anchor="middle" fill="#1f2937">from the app security group</text>
+<rect x="652" y="190" width="220" height="85" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="762.0" y="227.0" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Cache node</text>
+<text x="762.0" y="248.0" font-size="14" text-anchor="middle" fill="#1f2937">Valkey, port 6379</text>
+<line x1="307" y1="152" x2="649" y2="215" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="478" y="160" font-size="15" text-anchor="middle" fill="#1f2937">Allowed</text>
+<line x1="307" y1="322" x2="596" y2="262" stroke="#c94a4a" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M590,254 L606,270 M606,254 L590,270" stroke="#c94a4a" stroke-width="3"/>
+<text x="478" y="318" font-size="15" text-anchor="middle" fill="#1f2937">Blocked</text>
+</svg>

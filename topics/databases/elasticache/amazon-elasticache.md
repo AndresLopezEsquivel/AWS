@@ -126,7 +126,7 @@
 | Setup | A name | Node type, number of nodes and AZs |
 | Scaling | Automatic | Manual, with optional Auto Scaling |
 | Availability Zones | Always three | One or several |
-| Encryption | Always on | Optional |
+| Encryption | Always on | Optional; Memcached only in transit |
 | Global Datastore | No | Yes |
 | Data tiering | No | Yes, on some node types |
 
@@ -313,6 +313,71 @@
 - To keep the data in several Regions, Global Datastore links separate clusters, each in its own Region (Fig. 9) [[25]].
 - In a Memcached cluster, the data is split directly across the nodes, so each node holds a different part [[6]].
 
+## Backups and security
+
+### How do backups work?
+
+- A backup, or snapshot, is a copy of all the data in a cache, plus metadata: details about the cache itself [[28]].
+- ElastiCache stores every backup in Amazon S3, which keeps it safe outside the cache's memory (Fig. 10) [[28]].
+- Automatic backups run once a day, and ElastiCache deletes each one after the number of days you choose, up to 35 [[29]].
+- Manual backups are ones you take at any time; they stay until you delete them, even if you delete the cache [[30]].
+- Restoring a backup creates a new cache that starts with the saved data, instead of starting empty (Fig. 10) [[29]] [[31]].
+- Backups work with Valkey, Redis OSS and serverless Memcached, but not with node-based Memcached clusters [[28]].
+- Backing up a serverless cache doesn't slow it down, but backing up a node-based cluster can [[28]].
+- In a node-based cluster, AWS recommends backing up from a replica, so the primary keeps its full speed [[28]].
+
+![Backing up a cache to Amazon S3 and restoring it into a new cache](img/elasticache-backup-restore.svg)
+
+*Fig. 10. A backup is saved in Amazon S3, and restoring it creates a new cache.*
+
+### How is data encrypted in transit and at rest?
+
+- Encryption scrambles data so that only someone with the right key can read it, even if others get a copy.
+- Encryption in transit protects data as it moves between the app and the cache, or between nodes (Fig. 11) [[32]].
+- ElastiCache encrypts data in transit with TLS, the same protocol that protects HTTPS websites [[32]].
+- Encryption at rest protects data written to disk, including the backups stored in Amazon S3 (Fig. 11) [[33]].
+- Encryption at rest uses a key managed by the service, or one you create and control in AWS KMS [[33]].
+- Serverless caches always use both kinds of encryption; on most node-based clusters, you choose [[32]] [[33]].
+- Encryption at rest can be turned on only when you create a cluster, so decide before you create it [[33]].
+- Node-based Memcached clusters can use encryption in transit, but they don't support encryption at rest [[32]] [[33]].
+
+![Encryption in transit between the app and the nodes, and encryption at rest for disks and backups](img/elasticache-encryption.svg)
+
+*Fig. 11. Where each kind of encryption protects the data.*
+
+### How do clients sign in to a cache?
+
+- Signing in, or authenticating, means that a client proves who it is before the cache accepts its commands.
+- Valkey and Redis OSS caches have two ways to control access: the AUTH command and role-based access control [[34]] [[35]].
+- AUTH uses one password for the whole cluster, and every client that has it gets full access to the data [[35]].
+- Role-based access control (RBAC) creates separate users, and sets which commands and keys each can use [[35]].
+- RBAC has replaced AUTH, and it's the only way to control access to a serverless cache [[34]] [[35]].
+- An RBAC user signs in with a password or with IAM authentication, which uses an AWS identity such as a role [[35]] [[36]].
+- IAM authentication replaces the long-lived password with a temporary token that is valid for 15 minutes [[36]].
+- AUTH, RBAC and IAM authentication all need encryption in transit to be turned on for the cache [[34]] [[35]] [[36]].
+
+| | AUTH | RBAC with a password | RBAC with IAM |
+|---|---|---|---|
+| Who signs in | Any client with the shared password | A named user | A named user linked to an AWS identity |
+| What the client sends | The cluster's password | The user's own password | A token valid for 15 minutes |
+| What it can do | Everything | Only what its user allows | Only what its user allows |
+| Where it works | Node-based clusters only | Serverless and node-based | Serverless and node-based |
+
+### How do a VPC and security groups control access?
+
+- A VPC is your own isolated network in AWS, and a subnet is a part of its range of IP addresses [[37]].
+- Every node-based cluster runs in a VPC, and each node in a private subnet gets a private IP address [[7]] [[37]].
+- A subnet group is the list of subnets, usually private, where ElastiCache can place a cluster's nodes [[38]].
+- A security group acts as a firewall: it controls the traffic going in and out of the cache [[37]].
+- The usual setup has two security groups: one for the app servers and another for the cache (Fig. 12) [[39]].
+- The cache's group has a rule that accepts the app servers' group on the cache's port, such as 6379 for Valkey (Fig. 12) [[39]].
+- A new security group has no inbound rules, so it blocks all incoming traffic until you add one [[40]].
+- A Valkey serverless cache can instead have a public endpoint, which apps reach over the internet without a VPC [[41]].
+
+![Security groups letting the app server reach the cache and blocking another server](img/elasticache-security-groups.svg)
+
+*Fig. 12. The cache's security group accepts only servers in the app security group.*
+
 ## Sources
 
 1. [ElastiCache User Guide: What is Amazon ElastiCache?][1]
@@ -407,6 +472,42 @@
 27. [ElastiCache User Guide: Manual scaling for Memcached clusters][27]
     - How does a Memcached cluster scale?
     - What happens to the data when you change the node type?
+28. [ElastiCache User Guide: Snapshot and restore][28]
+    - What does a backup contain, and where is it stored?
+    - Which engines support backups?
+    - Do backups affect performance?
+29. [ElastiCache User Guide: Scheduling automatic backups][29]
+    - How often do automatic backups run, and how long are they kept?
+30. [ElastiCache User Guide: Taking manual backups][30]
+    - How long is a manual backup kept?
+31. [ElastiCache User Guide: Restoring from a backup into a new cache][31]
+    - What can you restore a backup into?
+32. [ElastiCache User Guide: ElastiCache in-transit encryption (TLS)][32]
+    - Which connections does encryption in transit protect?
+    - Which caches always use it?
+33. [ElastiCache User Guide: At-rest encryption in ElastiCache][33]
+    - What does encryption at rest protect, and which keys can it use?
+    - When can you turn it on?
+34. [ElastiCache User Guide: Authenticating with the Valkey and Redis OSS AUTH command][34]
+    - What is AUTH, and what has replaced it?
+    - Which caches can use it, and what does it need?
+35. [ElastiCache User Guide: Role-Based Access Control (RBAC)][35]
+    - How does RBAC differ from AUTH?
+    - What can you set for each user?
+36. [ElastiCache User Guide: Authenticating with IAM in ElastiCache][36]
+    - How does IAM authentication work, and how long is a token valid?
+37. [ElastiCache User Guide: Understanding ElastiCache and Amazon VPCs][37]
+    - What are a VPC, a subnet and a security group?
+    - Which IP addresses do nodes get?
+38. [ElastiCache User Guide: Subnets and subnet groups][38]
+    - What is a subnet group?
+39. [ElastiCache User Guide: Access patterns for a cache in an Amazon VPC][39]
+    - How do you let app servers reach a cache?
+    - Which port does Valkey use by default?
+40. [Amazon VPC User Guide: Security group rules][40]
+    - What does a new security group allow in?
+41. [ElastiCache User Guide: Create a Valkey serverless cache with a public endpoint][41]
+    - Can a cache be reached without a VPC?
 
 [1]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
 [2]: https://aws.amazon.com/caching/
@@ -435,3 +536,17 @@
 [25]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastore.html
 [26]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-Getting-Started.html
 [27]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Scaling.Memcached.manually.html
+[28]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups.html
+[29]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-automatic.html
+[30]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-manual.html
+[31]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-restoring.html
+[32]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/in-transit-encryption.html
+[33]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/at-rest-encryption.html
+[34]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html
+[35]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html
+[36]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth-iam.html
+[37]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/VPCs.EC.html
+[38]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html
+[39]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-vpc-accessing.html
+[40]: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+[41]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/serverless-public-endpoints-chapter.html
