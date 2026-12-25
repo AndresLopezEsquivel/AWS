@@ -378,6 +378,54 @@
 
 *Fig. 12. The cache's security group accepts only servers in the app security group.*
 
+## Example architecture
+
+### What does a web app with a cache in front of its database look like?
+
+![A web app in two Availability Zones, with an Application Load Balancer, EC2 instances, ElastiCache and Aurora](img/elasticache-architecture.svg)
+
+*Fig. 13. A web app in two Availability Zones, with ElastiCache in front of Aurora.*
+
+- In this example, a web app runs on EC2 instances, with a Valkey cache in front of an Aurora PostgreSQL database (Fig. 13).
+- An internet gateway connects the VPC to the internet; subnets with a route to it are public, and the rest are private [[43]].
+- An Application Load Balancer is the single point of contact for clients; it spreads their requests over the servers [[44]].
+- The load balancer uses public subnets in two Availability Zones, the minimum it needs (Fig. 13) [[44]].
+- The servers, cache and database run in private subnets, so clients on the internet can't connect to them directly (Fig. 13).
+- Each layer has a copy in both zones, so the app can keep working if one zone fails (Fig. 13) [[42]].
+- The cache's primary copies its data to a replica; Aurora's writer and reader share one storage volume (Fig. 13) [[22]] [[46]].
+- The cache and the database accept only the servers, on ports 6379 for Valkey and 5432 for PostgreSQL (Fig. 13) [[39]] [[47]].
+- For more on these rules, see [How do a VPC and security groups control access?](#how-do-a-vpc-and-security-groups-control-access)
+
+### How does a read request flow through it?
+
+![Five numbered steps of a read request: client, load balancer, web app, cache, and the database on a cache miss](img/elasticache-read-request.svg)
+
+*Fig. 14. A read request that misses the cache; on a hit, steps 4 and 5 don't happen.*
+
+- Step 1: The client asks for a page, such as a product page, and the request reaches the load balancer over HTTPS (Fig. 14).
+- Step 2: The load balancer forwards the request to one of the EC2 instances that run the web app (Fig. 14) [[44]].
+- Step 3: The app looks for the product in the cache first; on a cache hit, it doesn't need the database (Fig. 14) [[19]].
+- Step 4: On a cache miss, the app reads the product from the Aurora database, which takes longer (Fig. 14) [[19]].
+- Step 5: The app then stores a copy in the cache with a TTL, so the next request for that product is a hit (Fig. 14) [[19]].
+- With the product data in hand, the app builds the page and returns it to the client through the load balancer.
+- The app does this work, not ElastiCache: the cache and the database never connect to each other (Fig. 14).
+- This flow uses lazy loading; see [What is lazy loading?](#what-is-lazy-loading)
+
+### How does the app store user sessions in the cache?
+
+![Server 1 saves a session in the cache after sign-in, and server 2 reads it for the next request](img/elasticache-user-sessions.svg)
+
+*Fig. 15. One server saves the session, and another server reads it for the next request.*
+
+- A session is the data an app keeps about a user between requests, such as login details or a shopping cart [[2]].
+- By default, the load balancer picks a server for each request, so a user's requests can reach different servers [[45]].
+- If each server kept sessions in its own memory, a user could seem signed out when another server gets their request.
+- Steps 1 to 3: When a user signs in, the server that gets the request saves the session in the cache under a session ID (Fig. 15).
+- The server also sends the session ID to the browser in a cookie, a bit of data that the browser returns each time.
+- Steps 4 to 6: The next request brings the cookie, so any server can use its ID to read the session from the cache (Fig. 15).
+- A TTL on each session signs out inactive users, if the app restarts the TTL on every request.
+- Sessions may exist only in the cache, so a replica matters: it keeps a copy if the primary fails [[2]] [[20]].
+
 ## Sources
 
 1. [ElastiCache User Guide: What is Amazon ElastiCache?][1]
@@ -389,6 +437,7 @@
     - How fast is an in-memory cache?
     - How does a cache lower database load and cost, and handle spikes and hot items?
     - Why can cached data be stale?
+    - What is session data, and why keep it in a central store?
     - When can a cache replace database instances, and when are the savings larger?
 3. [Amazon ElastiCache product page][3]
     - What latency and availability does AWS claim?
@@ -508,6 +557,20 @@
     - What does a new security group allow in?
 41. [ElastiCache User Guide: Create a Valkey serverless cache with a public endpoint][41]
     - Can a cache be reached without a VPC?
+42. [Amazon VPC User Guide: Example: VPC with servers in private subnets and NAT][42]
+    - Why run servers in two Availability Zones and in private subnets?
+43. [Amazon VPC User Guide: Enable internet access using an internet gateway][43]
+    - What does an internet gateway do?
+    - What makes a subnet public or private?
+44. [Elastic Load Balancing User Guide: Application Load Balancers][44]
+    - What does an Application Load Balancer do with client requests?
+    - How many Availability Zones does it need?
+45. [Elastic Load Balancing User Guide: Edit target group attributes][45]
+    - Does a user's every request go to the same server by default?
+46. [Aurora User Guide: Amazon Aurora DB clusters][46]
+    - Do the writer and the readers share the same storage?
+47. [Aurora User Guide: Creating an Amazon Aurora DB cluster][47]
+    - Which port does Aurora PostgreSQL use by default?
 
 [1]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html
 [2]: https://aws.amazon.com/caching/
@@ -550,3 +613,9 @@
 [39]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-vpc-accessing.html
 [40]: https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
 [41]: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/serverless-public-endpoints-chapter.html
+[42]: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-private-subnets-nat.html
+[43]: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html
+[44]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html
+[45]: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/sticky-sessions.html
+[46]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.html
+[47]: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.CreateInstance.html
