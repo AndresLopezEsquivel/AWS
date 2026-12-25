@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="660" viewBox="0 0 1190 660" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="1190" height="660" fill="#ffffff"/>
+<rect x="40" y="40" width="190" height="410" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="135" y="235" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Browser</text>
+<text x="135" y="257" font-size="15" text-anchor="middle" fill="#1f2937">on the user's device</text>
+<rect x="500" y="40" width="190" height="410" rx="8" fill="#ede4fb" stroke="#7c4dbd" stroke-width="1.5"/>
+<text x="595" y="235" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>DNS resolver</text>
+<text x="595" y="257" font-size="15" text-anchor="middle" fill="#1f2937">often run by the</text>
+<text x="595" y="277" font-size="15" text-anchor="middle" fill="#1f2937">user's internet provider</text>
+<rect x="40" y="540" width="190" height="80" rx="8" fill="#eef0f3" stroke="#8a94a3" stroke-width="1.5"/>
+<text x="135" y="576" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Web server</text>
+<text x="135" y="598" font-size="15" text-anchor="middle" fill="#1f2937">192.0.2.44</text>
+<rect x="960" y="40" width="190" height="90" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="1055" y="81" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Root</text>
+<text x="1055" y="103" font-size="15" text-anchor="middle" fill="#1f2937">name server</text>
+<line x1="690" y1="68" x2="958" y2="68" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="825" y="59" font-size="15" text-anchor="middle" fill="#1f2937">2. IP of www.example.com?</text>
+<line x1="960" y1="110" x2="692" y2="110" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="825" y="101" font-size="15" text-anchor="middle" fill="#1f2937">Ask the .com name servers</text>
+<rect x="960" y="200" width="190" height="90" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="1055" y="241" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>.com</text>
+<text x="1055" y="263" font-size="15" text-anchor="middle" fill="#1f2937">name server</text>
+<line x1="690" y1="228" x2="958" y2="228" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="825" y="219" font-size="15" text-anchor="middle" fill="#1f2937">3. IP of www.example.com?</text>
+<line x1="960" y1="270" x2="692" y2="270" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="825" y="261" font-size="15" text-anchor="middle" fill="#1f2937">Ask the example.com servers</text>
+<rect x="960" y="360" width="190" height="90" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="1055" y="401" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>example.com</text>
+<text x="1055" y="423" font-size="15" text-anchor="middle" fill="#1f2937">name server</text>
+<line x1="690" y1="388" x2="958" y2="388" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="825" y="379" font-size="15" text-anchor="middle" fill="#1f2937">4. IP of www.example.com?</text>
+<line x1="960" y1="430" x2="692" y2="430" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="825" y="421" font-size="15" text-anchor="middle" fill="#1f2937">192.0.2.44</text>
+<line x1="230" y1="68" x2="498" y2="68" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="365" y="59" font-size="15" text-anchor="middle" fill="#1f2937">1. IP of www.example.com?</text>
+<line x1="500" y1="430" x2="232" y2="430" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="365" y="421" font-size="15" text-anchor="middle" fill="#1f2937">5. 192.0.2.44</text>
+<line x1="135" y1="450" x2="135" y2="538" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="150" y="500" font-size="15" text-anchor="start" fill="#1f2937">6. Request the web page</text>
+</svg>
