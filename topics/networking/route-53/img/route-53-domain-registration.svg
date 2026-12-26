@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="400" viewBox="0 0 1260 400" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="1260" height="400" fill="#ffffff"/>
+<rect x="30" y="50" width="180" height="130" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="120" y="95" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Domain owner</text>
+<text x="120" y="122" font-size="15" text-anchor="middle" fill="#1f2937">wants the name</text>
+<text x="120" y="142" font-size="15" text-anchor="middle" fill="#1f2937">example.com</text>
+<rect x="370" y="50" width="180" height="130" rx="8" fill="#ede4fb" stroke="#7c4dbd" stroke-width="1.5"/>
+<text x="460" y="95" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Route 53</text>
+<text x="460" y="122" font-size="15" text-anchor="middle" fill="#1f2937">sells the registration</text>
+<text x="460" y="142" font-size="15" text-anchor="middle" fill="#1f2937">and runs DNS</text>
+<rect x="710" y="50" width="180" height="130" rx="8" fill="#ffe8cc" stroke="#d9822b" stroke-width="1.5"/>
+<text x="800" y="95" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Registrar</text>
+<text x="800" y="122" font-size="15" text-anchor="middle" fill="#1f2937">processes the</text>
+<text x="800" y="142" font-size="15" text-anchor="middle" fill="#1f2937">registration</text>
+<rect x="1050" y="50" width="180" height="130" rx="8" fill="#e3f4e8" stroke="#2f8a4c" stroke-width="1.5"/>
+<text x="1140" y="95" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Registry</text>
+<text x="1140" y="122" font-size="15" text-anchor="middle" fill="#1f2937">the company that</text>
+<text x="1140" y="142" font-size="15" text-anchor="middle" fill="#1f2937">manages a TLD, such</text>
+<text x="1140" y="162" font-size="15" text-anchor="middle" fill="#1f2937">as Verisign for .com</text>
+<line x1="210" y1="85" x2="368" y2="85" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="289" y="56" font-size="15" text-anchor="middle" fill="#1f2937">1. Searches for</text>
+<text x="289" y="75" font-size="15" text-anchor="middle" fill="#1f2937">an available name</text>
+<line x1="210" y1="150" x2="368" y2="150" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="289" y="121" font-size="15" text-anchor="middle" fill="#1f2937">2. Buys the name for</text>
+<text x="289" y="140" font-size="15" text-anchor="middle" fill="#1f2937">one or more years</text>
+<line x1="550" y1="115" x2="708" y2="115" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="629" y="86" font-size="15" text-anchor="middle" fill="#1f2937">4. Sends the</text>
+<text x="629" y="105" font-size="15" text-anchor="middle" fill="#1f2937">domain's details</text>
+<line x1="890" y1="115" x2="1048" y2="115" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="969" y="86" font-size="15" text-anchor="middle" fill="#1f2937">5. Sends the</text>
+<text x="969" y="105" font-size="15" text-anchor="middle" fill="#1f2937">domain's details</text>
+<line x1="460" y1="180" x2="460" y2="268" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="475" y="222" font-size="15" text-anchor="start" fill="#1f2937">3. Creates the hosted zone and adds</text>
+<text x="475" y="242" font-size="15" text-anchor="start" fill="#1f2937">its four name servers to the domain</text>
+<rect x="320" y="270" width="280" height="100" rx="8" fill="#eef0f3" stroke="#8a94a3" stroke-width="1.5"/>
+<text x="460" y="302" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Hosted zone: example.com</text>
+<text x="460" y="328" font-size="15" text-anchor="middle" fill="#1f2937">Holds the domain's DNS records</text>
+<text x="460" y="350" font-size="15" text-anchor="middle" fill="#1f2937">Has four name servers</text>
+</svg>
