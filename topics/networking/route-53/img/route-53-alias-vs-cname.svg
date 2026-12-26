@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="498" viewBox="0 0 1030 498" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a5568"/></marker></defs>
+<rect width="1030" height="498" fill="#ffffff"/>
+<text x="20" y="34" font-size="17" text-anchor="start" fill="#1f2937" font-weight='bold'>With a CNAME record: the resolver needs two lookups</text>
+<rect x="20" y="52" width="170" height="230" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="105" y="160" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>DNS resolver</text>
+<rect x="620" y="52" width="390" height="100" rx="8" fill="#ede4fb" stroke="#7c4dbd" stroke-width="1.5"/>
+<text x="815" y="82" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Route 53 name server for example.com</text>
+<text x="815" y="108" font-size="15" text-anchor="middle" fill="#1f2937">CNAME record: www.example.com leads to</text>
+<text x="815" y="130" font-size="15" text-anchor="middle" fill="#1f2937">lb1-1234.us-east-2.elb.amazonaws.com</text>
+<rect x="620" y="182" width="390" height="100" rx="8" fill="#eef0f3" stroke="#8a94a3" stroke-width="1.5"/>
+<text x="815" y="212" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Name server for elb.amazonaws.com</text>
+<text x="815" y="238" font-size="15" text-anchor="middle" fill="#1f2937">Knows the load balancer's</text>
+<text x="815" y="260" font-size="15" text-anchor="middle" fill="#1f2937">current IP address</text>
+<line x1="190" y1="80" x2="618" y2="80" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="404" y="72" font-size="15" text-anchor="middle" fill="#1f2937">1. IP address of www.example.com?</text>
+<line x1="620" y1="125" x2="192" y2="125" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="404" y="117" font-size="14" text-anchor="middle" fill="#1f2937">2. Look up lb1-1234.us-east-2.elb.amazonaws.com</text>
+<line x1="190" y1="210" x2="618" y2="210" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="404" y="202" font-size="14" text-anchor="middle" fill="#1f2937">3. IP address of lb1-1234.us-east-2.elb.amazonaws.com?</text>
+<line x1="620" y1="255" x2="192" y2="255" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="404" y="247" font-size="15" text-anchor="middle" fill="#1f2937">4. 192.0.2.10</text>
+<text x="20" y="340" font-size="17" text-anchor="start" fill="#1f2937" font-weight='bold'>With an alias record: the resolver needs one lookup</text>
+<rect x="20" y="358" width="170" height="120" rx="8" fill="#dbeafe" stroke="#3b6fd4" stroke-width="1.5"/>
+<text x="105" y="423" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>DNS resolver</text>
+<rect x="620" y="358" width="390" height="120" rx="8" fill="#ede4fb" stroke="#7c4dbd" stroke-width="1.5"/>
+<text x="815" y="388" font-size="15" text-anchor="middle" fill="#1f2937" font-weight='bold'>Route 53 name server for example.com</text>
+<text x="815" y="414" font-size="15" text-anchor="middle" fill="#1f2937">Alias record: www.example.com leads to</text>
+<text x="815" y="436" font-size="15" text-anchor="middle" fill="#1f2937">the load balancer, and Route 53 finds</text>
+<text x="815" y="458" font-size="15" text-anchor="middle" fill="#1f2937">the load balancer's current IP address</text>
+<line x1="190" y1="395" x2="618" y2="395" stroke="#4a5568" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="404" y="387" font-size="15" text-anchor="middle" fill="#1f2937">1. IP address of www.example.com?</text>
+<line x1="620" y1="445" x2="192" y2="445" stroke="#4a5568" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="404" y="437" font-size="15" text-anchor="middle" fill="#1f2937">2. 192.0.2.10</text>
+</svg>
